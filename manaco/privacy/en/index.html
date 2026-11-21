@@ -38,12 +38,12 @@
       </nav>
 
       <h1>manaco Privacy Policy</h1>
-    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 7, 2026</p>
+    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 7, 2026<br>Last updated: November 21, 2026 (added the wishlist, the share sheet, and deadline reminders)</p>
 
     <p>Toshihiro.nakao ("we", "us") has established this Privacy Policy to explain how the iOS / iPadOS app "manaco" (the "App") handles your information.</p>
 
     <h2>1. Our Approach</h2>
-    <p>The App helps you keep track of your belongings and supplies, and it keeps that information on your device. We do not send your information to our servers or collect it.</p>
+    <p>The App helps you keep track of your belongings, supplies, and the things you want, and it keeps that information on your device. We do not send your information to our servers or collect it.</p>
     <ul>
       <li>The App does not send data to any server we operate</li>
       <li>No account or sign-in is required</li>
@@ -57,10 +57,12 @@
       <li>Photos of your items</li>
       <li>Item names, brands or makers, categories, genres, storage locations, and notes</li>
       <li>Stock counts, counting units, package counts and items per package, content amounts, low-stock thresholds, and prices</li>
-      <li>Deadline dates and times, and their notification and display settings</li>
+      <li>Deadline dates, and their notification and display settings</li>
       <li>Latitude and longitude, if you choose to save a location</li>
       <li>Shopping list entries and your home screen tabs (filters and sort order)</li>
-      <li>App settings, such as display preferences</li>
+      <li>Wishlist photos, names, brands or makers, categories, notes, priorities, target prices, and purchase dates</li>
+      <li>The stores that sell your wishlist items: store names, product page URLs, prices, shipping types, when you last checked them, and price history</li>
+      <li>App settings, such as display preferences and the timing and time of deadline reminders</li>
     </ul>
 
     <h2>3. Where Your Data Is Stored</h2>
@@ -68,6 +70,7 @@
     <ul>
       <li><strong>iCloud Sync:</strong> Only if you purchase the "iCloud Sync" in-app purchase, your data is stored in the private area of your own iCloud account (CloudKit) and synced across devices signed in to the same Apple Account. Apple manages this area, and we cannot see its contents.</li>
       <li><strong>Widgets:</strong> To show your Home Screen and Lock Screen widgets, the App writes the names, counts, and small thumbnails of low-stock items, along with deadline dates, to a shared area on your device that only the App and its widgets use. This information does not leave your device.</li>
+      <li><strong>Share sheet:</strong> When you send a product page to "manaco" from the share sheet in Safari or a shopping app, the page's URL, product name, price, product image, and the destination you chose (Wishlist or Home) are placed temporarily in a shared area on your device that only the App uses. The App brings them in the next time you open it and then removes them from the shared area.</li>
       <li><strong>Backups and exports:</strong> When you create a backup or export CSV or JSON from Settings, the file goes to the destination you choose, such as the Files app, iCloud Drive, or another app. You decide where it is saved or sent.</li>
     </ul>
     <p>Deleting the App from your device also deletes the data stored on that device. If you use iCloud Sync, the data in iCloud remains (see "9. Deleting Your Data").</p>
@@ -78,7 +81,7 @@
     <h3>Photos and files</h3>
     <p>The App only reads the photos you pick from your photo library or the Files app. It does not ask for access to your whole photo library.</p>
     <h3>Notifications</h3>
-    <p>For items with deadline notifications turned on, the App schedules a notification on your device for the deadline. Notifications are scheduled on your device only, and our servers are not involved. If you do not allow notifications, every other feature still works.</p>
+    <p>For items with deadline reminders turned on, the App schedules notifications on your device at the timing you choose in Settings (on the day, 1 day, 3 days, 1 week, or 1 month before) and at the time you choose. Notifications are scheduled on your device only, and our servers are not involved. The App asks for permission the first time you turn a reminder on. If you do not allow notifications, every other feature still works.</p>
 
     <h2>5. On-Device Processing</h2>
     <ul>
@@ -89,6 +92,10 @@
     <h2>6. Third-Party Services</h2>
     <p>When you save a location and the storage location field is empty, the App sends the latitude and longitude to Apple's location service (reverse geocoding) to suggest a place name. <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> applies to this processing. We do not receive this information.</p>
 
+    <h3>Product pages and images</h3>
+    <p>When you share a product page and the product name or image cannot be read from what was shared (for example, when you share from a shopping app), the App downloads that page from the store's server to find the product name and image. The product image it finds is downloaded from the store's server and saved, either on the share sheet screen or when you next open the App. This applies whether the destination is Wishlist or Home.</p>
+    <p>These connections only fetch the page you shared and its image. As with ordinary web browsing, the store's server receives connection information such as your IP address, and each store's own privacy policy applies to how it handles that. We do not receive this information.</p>
+
     <h2>7. In-App Purchases</h2>
     <p>The App's in-app purchases (Premium and iCloud Sync, both one-time purchases) are processed by Apple through the App Store. We do not receive payment details such as credit card numbers. The App only receives confirmation from the App Store of what you have purchased, and uses it to unlock features.</p>
 
@@ -98,7 +105,8 @@
     <h2>9. Deleting Your Data</h2>
     <ul>
       <li>You can delete items at any time from the edit screen or quick edit, or by selecting several on the home screen.</li>
-      <li>"Delete all data" in Settings removes all items, tabs, and shopping list entries at once. If you use iCloud Sync, they are also removed from your other synced devices.</li>
+      <li>You can delete wishlist items from the list or their detail screen. Their stores and price history are deleted with them.</li>
+      <li>"Delete all data" in Settings removes all items, tabs, shopping list entries, and wishlist items (including their stores and price history) at once. If you use iCloud Sync, they are also removed from your other synced devices.</li>
       <li>Deleting the App from your device also deletes the data on that device.</li>
       <li>Data remaining in iCloud can be deleted from iCloud storage management in the Settings app on your device.</li>
     </ul>
