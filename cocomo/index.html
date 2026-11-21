@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocomo - 家の在庫管理・買い物リスト。食材・日用品・防災備蓄を家族で共有</title>
+  <meta name="description" content="冷蔵庫の食材から日用品、防災備蓄、コスメまで、家じゅうの「ある・ない」をひとつにまとめる在庫管理アプリ。在庫切れと期限間近がホームでひと目でわかり、買ってチェックすれば在庫に自動で入ります。家族と在庫・買い物リストを共有できます。">
+  <meta name="apple-itunes-app" content="app-id=6765533632">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cocomo - 家の在庫管理・買い物リスト">
+  <meta property="og:description" content="ココにある、わが家のすべて。在庫切れと期限間近がひと目でわかる、家族で使える在庫管理アプリです。">
+  <meta property="og:image" content="https://kobako-apps.github.io/cocomo/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/cocomo/">
+  <link rel="canonical" href="https://kobako-apps.github.io/cocomo/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリの主色は温かいオレンジ (#FF8C42)。白地の文字では薄いので、文字とボタンには濃いオレンジを使う */
+    :root { --accent: #b8500c; --accent-soft: #ffeadb; --bg: #fdf8f3; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #ff8c42; --accent-soft: #3a2010; --accent-ink: #1f0f04; --bg: #120d09; --surface: #1e1711; }
+    }
+    :root[data-theme="dark"] { --accent: #ff8c42; --accent-soft: #3a2010; --accent-ink: #1f0f04; --bg: #120d09; --surface: #1e1711; }
+
+    /* 「切れる → 買う → 在庫に入る」の流れ */
+    .flow { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .flow li { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 20px; }
+    .flow .step { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+    .flow h3 { margin: 0 0 6px; font-size: 17px; }
+    .flow p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+    @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
+
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Cocomo</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#family">家族で共有</a>
+        <a class="optional" href="#pricing">Cocomo Plus</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">家の在庫管理・買い物リスト</span>
+          <h1>ココにある、<br>わが家の<wbr>すべて。</h1>
+          <p class="lead">「牛乳、まだあったっけ？」。スーパーで立ち止まる時間を、なくしませんか。Cocomo（ココモ）は、冷蔵庫の食材から日用品、防災備蓄、コスメまで、家じゅうの「ある・ない」をひとつにまとめる在庫管理アプリです。ホームを開けば、在庫切れと期限間近のものがひと目でわかります。</p>
+          <a class="button store-button" href="https://apps.apple.com/jp/app/id6765533632">App Store で見る</a>
+          <p class="hero-note">iPhone・iPad（iOS 18.6 以上）／アカウント登録は不要です</p>
+        </div>
+        <div class="device">
+          <img src="images/01_home.jpg" alt="Cocomo のホーム画面。「ココにある、わが家」の見出しの下に、在庫切れ 2 件と期限間近 6 件のカード、防災備蓄の充足率 89 %、期限間近の鶏むね肉・納豆・牛乳、今日消費する候補のサバの缶詰・保存水・アルファ米が並んでいる" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>家じゅうのモノを、ひとつに</h2>
+            <p>食材・日用品・防災備蓄・コスメまで。カテゴリと、冷蔵庫・冷凍庫・常温などの保管場所で整理できます。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>期限と在庫切れを、忘れない</h2>
+            <p>期限が近づいたら、最低在庫を下回ったら、通知でお知らせ。使うペースから「あと何日もつか」も予測します。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>家族と、同じ在庫を</h2>
+            <p>家族を招待すると、在庫と買い物リストを一緒に見られます。招待された家族は、購入しなくても参加できます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 class="section-title" id="flow-title">切れたら、リストへ。買ったら、在庫へ。</h2>
+        <p class="section-lead">在庫と買い物リストがつながっているので、数え直す手間がありません。</p>
+        <ol class="flow">
+          <li>
+            <span class="step">1. 使う</span>
+            <h3>使ったら −1</h3>
+            <p>一覧の −／＋ で、その場で数を合わせます。0.5 袋のような小数にも対応。直前の操作は取り消せます。</p>
+          </li>
+          <li>
+            <span class="step">2. 気づく</span>
+            <h3>切れそうなら買い物リストへ</h3>
+            <p>在庫切れや残りわずかのものは、ボタン 1 つで買い物リストへ。なくなりそうなものはリストが提案します。</p>
+          </li>
+          <li>
+            <span class="step">3. 買う</span>
+            <h3>チェックで在庫に入る</h3>
+            <p>お店で買ってチェックすると、その分が在庫に自動で入ります。帰ってから入力し直す必要はありません。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">「ある・ない」が、<br>いつでもわかる</h2>
+        <p class="section-lead">毎日の記録はワンタップ。期限も、残りの量も、アプリが見張ります。</p>
+
+        <article class="feature">
+          <div>
+            <h3>ホームを開けば、<br>今見るべきものがわかる</h3>
+            <p>在庫切れと期限間近の件数をホームの上に表示します。期限が近いものは横に並べて、使い忘れを防ぎます。</p>
+            <ul>
+              <li>ローリングストックの品は「今日消費する候補」として古いものから案内</li>
+              <li>期限間近の食材を使い切るレシピの提案（Apple Intelligence に対応した機種）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/01_home.jpg" alt="ホーム画面。在庫切れ 2 件・期限間近 6 件のカードと、期限間近の食材が明日まで・あと 2 日のバッジつきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>写真でも絵文字でも。<br>ひと目で見分けられる一覧</h3>
+            <p>商品は写真でも絵文字でも登録できます。一覧の −／＋ で、詳細を開かずに数を合わせられます。「残りわずか」「あと 3 日」など、気にかけるべきものだけにバッジが付きます。</p>
+            <ul>
+              <li>食材・日用品・防災備蓄・コスメなどのカテゴリで絞り込み</li>
+              <li>商品名・メモで検索、名前・数量・期限順の並べ替え</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_items.jpg" alt="商品の一覧。鶏むね肉・納豆・牛乳・バナナ・ヨーグルト・にんじん・卵・サバの缶詰・冷凍うどんが写真や絵文字つきで並び、それぞれに数量と − ・ ＋ のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>期限は、買った日ごとに<br>別々に管理</h3>
+            <p>同じ牛乳でも、先週買った分と今日買った分では期限が違います。Cocomo は買った日ごとの期限を分けて持ち、使うときは期限の近い分から減らします。</p>
+            <ul>
+              <li>賞味期限・消費期限が近づくと通知でお知らせ</li>
+              <li>食パンや牛乳など、よく買う食材は期限の目安を提案</li>
+              <li>パッケージの日付を撮って入力（Cocomo Plus）</li>
+              <li>使うペースから「あと何日もつか」を予測</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_detail.jpg" alt="牛乳の詳細画面。冷蔵庫の中の牛乳の写真の下に「残りわずか」「あと 2 日」のバッジ、在庫 1 本・最低在庫 2 本の表示と大きな − ・ ＋ のボタン、まとめて出庫・入庫する欄、「期限切れなどで捨てた」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>買い物リストは、<br>在庫とつながっている</h3>
+            <p>リストの各行に、今の在庫が並びます。買ってチェックすると在庫に自動で入るので、家に帰ってから数え直す必要はありません。</p>
+            <ul>
+              <li>よく行くお店に着いたら、買うものをお知らせ（位置情報を使う場合）</li>
+              <li>買い物中は、残りの件数をロック画面に表示</li>
+              <li>レシートを撮って、まとめて入庫（Cocomo Plus）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_shopping.jpg" alt="買い物リスト。買うものにほうれん草・醤油・トイレットペーパー・牛乳・食器用洗剤・食パンが並び、それぞれに「在庫: 0.5 本」などの今の在庫と買う数が表示され、完了の欄にチェック済みのバナナがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>防災備蓄が足りているか、<br>数字でわかる</h3>
+            <p>家族の人数と目標の日数を入れると、品目ごとに必要な量を計算します。何が何日分足りないか、今の備蓄で何日もちこたえられるかがわかります。</p>
+            <ul>
+              <li>内閣府の呼びかけに合わせて、既定は 3 日分</li>
+              <li>ローリングストックの品は、期限の古いものから消費を案内</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_disaster.jpg" alt="防災備蓄計算の画面。世帯構成は大人 2 人・子供 0 人・備蓄日数 3 日分、平均充足率 89 %、もちこたえ日数は約 2 日分、充足 2・不足 1 と表示され、アルファ米は在庫 4 / 6 袋で 2 袋不足と出ている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>捨てた食品を、<br>月ごとにふり返る</h3>
+            <p>期限切れなどで捨てたものは、「捨てた」として記録できます。何をどれだけ捨てているかが月ごとにわかるので、買いすぎに気づけます。</p>
+            <ul>
+              <li>レシートから読み取った金額も、月ごとにまとめて確認</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_waste.jpg" alt="食品ロスの記録の画面。2026 年 11 月はバナナ 2 本・にんじん 1 本・ヨーグルト 1 個・鶏むね肉 1 パック、10 月は牛乳 1 本・納豆 1 パック・食パン 1 袋と、月ごとに捨てた食品が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="family" aria-labelledby="family-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <span class="tag">2.1 の新機能</span>
+        <h2 class="section-title" id="family-title">家族と、同じ在庫を見る</h2>
+        <p class="section-lead" style="margin-bottom: 0;">家族を招待すると、在庫と買い物リストを一緒に見られます。家族も在庫の −／＋ や買い物リストのチェックができ、使った分・買った分がひとつの在庫にまとまります。「誰かがもう買ったかも」と迷うことがなくなります。<br>共有を始めるには Cocomo Plus が必要ですが、<strong>招待された家族は購入しなくても参加できます</strong>。賞味期限・写真・メモなどは家族には共有しません。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="section-title" id="more-title">毎日の手間を減らす、細かな機能</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>バーコードで登録<span class="tag" style="margin-left:8px">Plus</span></h3>
+            <p>一度登録した商品は、次からバーコードを読むだけで名前や写真が入ります。</p>
+          </div>
+          <div class="card">
+            <h3>話してまとめて入力<span class="tag" style="margin-left:8px">Plus</span></h3>
+            <p>「牛乳2本買った、卵1パック使った」と続けて話すと、確かめてからまとめて反映します（Apple Intelligence に対応した機種）。</p>
+          </div>
+          <div class="card">
+            <h3>ウィジェット<span class="tag" style="margin-left:8px">Plus</span></h3>
+            <p>ホーム画面で在庫切れと期限間近を確認。期限間近の食材は、ウィジェットから 1 タップで消費できます。</p>
+          </div>
+          <div class="card">
+            <h3>Siri とショートカット</h3>
+            <p>在庫切れや期限が近いもの、買い物リストを声で確かめたり、在庫の数を変えたりできます。</p>
+          </div>
+          <div class="card">
+            <h3>ゴミ箱から復元</h3>
+            <p>削除した商品は 30 日間ゴミ箱に残り、いつでも元に戻せます。</p>
+          </div>
+          <div class="card">
+            <h3>複数の端末で同期<span class="tag" style="margin-left:8px">Plus</span></h3>
+            <p>iPhone と iPad など、お使いの端末どうしで在庫が自動で同じになります。</p>
+          </div>
+          <div class="card">
+            <h3>iPad でも</h3>
+            <p>iPad では在庫切れと買い物リストを横に並べ、ドラッグでリストへ入れられます。</p>
+          </div>
+          <div class="card">
+            <h3>ライト・ダーク</h3>
+            <p>外観はライト・ダーク・端末の設定に合わせる、から選べます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">わが家のデータは、わが家のもの</h2>
+        <p class="section-lead" style="margin-bottom: 0;">アカウント登録は不要です。在庫のデータは端末の中と、ご自身のクラウド（同期や家族共有を使う場合）にだけ保存され、開発者がデータを見ることはありません。バーコード・レシート・期限の読み取りも、話した内容の聞き取りも、端末の中で行います。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは、そのまま使えます</h2>
+        <p class="section-lead">在庫の記録・期限の通知・買い物リストは、お支払いなしで使えます。読み取りや同期、家族共有には、買い切りの Cocomo Plus を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">お支払いなしで使える範囲</p>
+            <ul>
+              <li>商品 100 点・カテゴリ 5 つまで</li>
+              <li>在庫の記録と期限の管理・通知</li>
+              <li>在庫とつながった買い物リスト</li>
+              <li>防災備蓄計算・食品ロスの記録</li>
+              <li>家族の共有への参加</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Cocomo Plus</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>家族共有の開始</li>
+              <li>複数の端末での同期</li>
+              <li>商品・カテゴリの登録数の上限を解除</li>
+              <li>バーコード・レシート・賞味期限の読み取り</li>
+              <li>話してまとめて入力・レシピの提案（Apple Intelligence に対応した機種）</li>
+              <li>ウィジェット</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hero-note" style="text-align: center;">購入した Cocomo Plus は、同じ Apple アカウントのほかの端末でも「購入を復元」で使えます。ファミリー共有にも対応しています。</p>
+        <p class="notice">期限の目安・「あと何日もつか」の予測・防災備蓄の必要量は、入力した値と記録から計算した目安です。食品の状態は、実物の表示とあわせてご確認ください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>「家にあったっけ？」を、なくそう。</h2>
+        <p>ココにあるモノを記録するだけで、切れる前に、期限の前に気づけます。</p>
+        <a class="button store-button" href="https://apps.apple.com/jp/app/id6765533632">App Store で見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
