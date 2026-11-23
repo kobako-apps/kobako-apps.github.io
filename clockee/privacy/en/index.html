@@ -38,14 +38,14 @@
       </nav>
 
     <h1>Clockee Privacy Policy</h1>
-    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 3, 2026</p>
+    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 3, 2026<br>Last updated: November 23, 2026 (added Section 6 on Web Punch)</p>
 
     <p>Toshihiro.nakao ("we", "us") has established this Privacy Policy to explain how the iOS / iPadOS app "Clockee" (the "App") handles your information.</p>
 
     <h2>1. Our Approach</h2>
     <p>The App keeps time-and-attendance records and related data on your own device. We do not collect your information through the App.</p>
     <ul>
-      <li>The App does not send any information to our servers.</li>
+      <li>The App does not send any information to our servers, except when you use the optional "Web Punch" subscription. In that case only, content encrypted by the App and by your employees' browsers is held temporarily on a server we operate. We do not have the key to read it and cannot read it (Section 6).</li>
       <li>There is no sign-up or login.</li>
       <li>The App does not show ads, analyze usage, or track you.</li>
       <li>The App does not include third-party SDKs (such as advertising, analytics, or crash reporting).</li>
@@ -61,16 +61,18 @@
       <li>Settings: closing day, breaks, premium pay rates, and other settings</li>
       <li>The administrator PIN, employee PINs, and the answer to the PIN recovery question (the answer is not stored as entered; it is stored in a form that cannot be turned back into the original text)</li>
       <li>When you delete an attendance or paid leave record, the content before deletion and the reason (kept only on that device)</li>
+      <li>If you use Web Punch: punches, paid leave requests, and shift requests that employees send from their browsers, and the reasons when one could not be recorded (the reasons are kept only on that device)</li>
     </ul>
 
     <h3>About employee information</h3>
-    <p>In the App, the business (you, the user) enters personal information about its employees. This information is not sent to us. The business is responsible for handling employee information in accordance with applicable laws, including informing employees and obtaining their consent where required.</p>
+    <p>In the App, the business (you, the user) enters personal information about its employees. This information is not sent to us. The business is responsible for handling employee information in accordance with applicable laws, including informing employees and obtaining their consent where required. If you use Web Punch, employee names, attendance, and related data are held in encrypted form on our server (Section 6), so please let your employees know before you use it.</p>
 
     <h2>3. Where Your Data Is Stored</h2>
     <ul>
       <li>The App's data is stored on your device.</li>
       <li>The administrator PIN, employee PINs, and the PIN recovery answer are stored in the device's keychain. If iCloud Keychain is turned on, they are synced across devices signed in to the same Apple Account.</li>
       <li>Only if you purchase the "Cloud Sync" in-app purchase and turn it on in Settings, the data is also stored in the private area of your iCloud account and synced across devices signed in to the same Apple Account. This area belongs to you, and we cannot access its contents.</li>
+      <li>If you use Web Punch: the keys that open employees' pages and the secret values used to update them are stored in the device's keychain, and are synced across devices signed in to the same Apple Account if iCloud Keychain is turned on. What employees receive is held in encrypted form on our server for a limited time (Section 6).</li>
       <li>Backups and CSV / PDF exports are created only when you choose to, and are handed to the destination or sharing option you select.</li>
       <li>Deleting the App deletes the data on the device. Information in the keychain, and data saved to iCloud through Cloud Sync, may remain after the App is deleted.</li>
     </ul>
@@ -83,28 +85,44 @@
     <p>The App does not request access to your location, camera, microphone, or contacts.</p>
 
     <h2>5. In-App Purchases</h2>
-    <p>The App's in-app purchases (Premium Plan, Shift Premium, and Cloud Sync) are processed by Apple through the App Store. We never receive your payment information, such as credit card numbers. The App checks your App Store purchase status on the device to confirm what you have purchased.</p>
+    <p>The App's in-app purchases (Premium Plan, Shift Premium, Cloud Sync, and the Web Punch subscription) are processed by Apple through the App Store. We never receive your payment information, such as credit card numbers. The App checks your App Store purchase status on the device to confirm what you have purchased. The Web Punch subscription is also verified on our server (Section 6).</p>
 
-    <h2>6. Sharing With Third Parties</h2>
+    <h2>6. Information Held on Our Server for Web Punch</h2>
+    <p>The following applies only if you use the optional "Web Punch" subscription. If you do not use it, none of the information below is sent.</p>
+    <ul>
+      <li>What is sent (from the App to an employee's page): the employee's name, current work status and today's punches, attendance for the current and previous pay periods (clock-in and clock-out times, break and working time, days worked), the paid leave balance and the status of the employee's own requests (including the administrator's comments), the employee's upcoming shifts and shift requests (if you use Shift Premium), the names and current status (working, on break, and so on; no times) of active employees in the same department (the administrator can turn this off, and it is not sent for employees with no department), and the results of importing what the browser sent.</li>
+      <li>What is sent (from an employee's browser to the App): punches (clock-in, clock-out, break start and end), paid leave requests and withdrawals, shift requests and withdrawals, and the employee PIN for identity checks.</li>
+      <li>What is not sent: hourly wages or estimated pay, employee numbers, photos, other employees' times, attendance, leave, or shifts, and the administrator PIN. The employee PIN is only inside the encrypted content; our server stores neither the PIN nor any value derived from it.</li>
+      <li>Encryption: This content is encrypted with AES-256-GCM inside the App or the employee's browser before it is sent. The key to decrypt it is contained only in the part of the link after "#", which browsers do not send to the server. Therefore neither we nor the server provider can read the content. Anyone who has the link can read it, so give each link only to that employee.</li>
+      <li>Where it is held: a server we operate on Cloudflare, Inc. (USA) services (Cloudflare Workers and D1). Servers may be located outside Japan.</li>
+      <li>Also held: the link identifier, the time it was updated, a time showing how current the data is, the date the purchase is valid until, the secret value used to update the page (as a hash only), the time each browser operation was received (used as the punch time), and a random value identifying the company device that received an operation.</li>
+      <li>How long it is kept: an employee's page is deleted 35 days after its last update. Operations sent from a browser are deleted from the server as soon as the App receives them, and those not received within 14 days are also deleted. When you stop a link, its content and any operations not yet received are deleted, and only the link identifier is kept for 400 days so the same link cannot be used again. For pages deleted after 35 days, only the identifier and the hash of the update secret are kept for 400 days, so no one else can recreate the same link.</li>
+      <li>Connection records: IP addresses are used momentarily to limit rapid repeated requests but are not stored. Server logs do not record the content sent, IP addresses, or headers.</li>
+      <li>Purchase verification: the Web Punch subscription purchase is also verified on our server using the purchase record signed by Apple. The record is only verified and not stored. To count how many links can be created per day, only a hash of the purchase's transaction number (which cannot be turned back into the original number) is kept, for up to 2 days.</li>
+      <li>Employee's browser: the employee's page stores a copy of the operations it sent (the type, the time received, requested dates, and so on) only in that browser (it can be cleared in the browser's settings).</li>
+    </ul>
+
+    <h2>7. Sharing With Third Parties</h2>
     <p>Because we do not collect your information through the App, we do not share it with third parties, except where disclosure is required by law.</p>
 
-    <h2>7. Deleting Your Data</h2>
+    <h2>8. Deleting Your Data</h2>
     <ul>
       <li>You can delete all data from the App's Settings. If you forget the administrator PIN, you can also erase the data on that device by resetting the App.</li>
       <li>Attendance records, paid leave records, and employees can be deleted from their editing screens.</li>
+      <li>Web Punch links can be stopped from the App's Web Punch screen. Stopping a link deletes its content on our server and any operations not yet received. Links for employees who have left are stopped automatically.</li>
       <li>Deleting the App deletes the data on the device.</li>
     </ul>
 
-    <h2>8. Children</h2>
+    <h2>9. Children</h2>
     <p>The App is a time-and-attendance tool for businesses and is not directed to children under 13.</p>
 
-    <h2>9. Changes to This Policy</h2>
+    <h2>10. Changes to This Policy</h2>
     <p>We may update this Policy as needed. The updated Policy takes effect when it is posted on this page.</p>
 
-    <h2>10. Information We Receive When You Contact Us</h2>
+    <h2>11. Information We Receive When You Contact Us</h2>
     <p>Inquiries through our support page are received using Google Forms (Google LLC). The information you enter when contacting us (such as your name, email address, and the content of your inquiry) is used only to respond to you and to improve the App. We do not share it with third parties, except where required by law, and we delete it when it is no longer needed. Google's Privacy Policy also applies to your use of Google Forms.</p>
 
-    <h2>11. Contact</h2>
+    <h2>12. Contact</h2>
     <p>For questions about this Privacy Policy or the App's privacy, please contact us through the <a href="https://kobako-apps.github.io/clockee/support/#en">support page</a>.</p>
   
     </article>
