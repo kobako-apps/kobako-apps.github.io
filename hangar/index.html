@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangar - 車・バイク・自転車の整備記録。燃費と車検の期限、部品の在庫まで</title>
+  <meta name="description" content="車・バイク・自転車の給油、整備、部品の在庫、車検や保険の期限をひとつにまとめる整備記録アプリ。オイル交換やチェーン注油の次の時期を、残り距離と日数で知らせます。アカウント登録・広告なし、買い切り。">
+  <meta name="apple-itunes-app" content="app-id=6838275779">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hangar - 車・バイク・自転車の整備記録">
+  <meta property="og:description" content="愛車のすべてを、ひとつのガレージに。給油・整備・期限・部品の在庫をまとめて記録できます。">
+  <meta property="og:image" content="https://kobako-apps.github.io/hangar/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/hangar/">
+  <link rel="canonical" href="https://kobako-apps.github.io/hangar/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリの色は黄色 (#F5F51E) と黒 (#141414)。白地の文字には黄色が読めないので、文字とボタンは黒、面に黄色を使う */
+    :root { --accent: #141414; --accent-soft: #F5F51E; --accent-ink: #F5F51E; --bg: #F2F2EE; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #F5F51E; --accent-soft: #3a3a08; --accent-ink: #141414; --bg: #10100d; --surface: #1c1c18; }
+    }
+    :root[data-theme="dark"] { --accent: #F5F51E; --accent-soft: #3a3a08; --accent-ink: #141414; --bg: #10100d; --surface: #1c1c18; }
+
+    /* 種類ごとに記録が変わることを並べて見せる */
+    .kinds { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .kinds li { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 20px; }
+    /* 黄色のバッジは、ライトでもダークでも黄色の地に黒い文字 */
+    .kinds .kind { display: inline-block; font-size: 13px; font-weight: 700; color: #141414; background: #F5F51E; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+    .kinds h3 { margin: 0 0 6px; font-size: 17px; }
+    .kinds p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+    @media (max-width: 820px) { .kinds { grid-template-columns: 1fr; } }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
+    /* 黄色のバッジの文字は、ライトでもダークでも黒 */
+    .tag { color: #141414; background: #F5F51E; }
+
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Hangar</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#privacy">プライバシー</a>
+        <a class="optional" href="#pricing">料金</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">車・バイク・自転車の整備記録</span>
+          <h1>愛車のすべてを、<br>ひとつの<wbr>ガレージに。</h1>
+          <p class="lead">「前にオイルを替えたのは何キロのときだっけ？」「車検はいつまで？」。Hangar（ハンガー）は、車・バイク・自転車の給油、整備、部品の在庫、車検や保険の期限をひとつにまとめる整備記録アプリです。愛車ごとに「次にやること」を残り距離と日数で示すので、交換や更新の時期を逃しません。</p>
+          <a class="button store-button" href="https://apps.apple.com/jp/app/id6838275779">App Store で見る</a>
+          <p class="hero-note">iPhone・iPad（iOS 26 以上）／アカウント登録は不要です</p>
+        </div>
+        <div class="device">
+          <img src="images/01_garage.jpg" alt="Hangar のガレージ画面。白いコンパクト SUV「Daily」の写真の下に、平均燃費 15.4 km/L、任意保険まで 40 日、エンジンオイル交換まで 1,820 km のカードが並び、上には車・バイク 2・自転車の切り替えがある" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>車もバイクも自転車も、ひとつに</h2>
+            <p>台数の制限なく登録できます。同じ種類を何台持っていても、記録は車両ごとに分かれます。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>次にやることが、距離と日数でわかる</h2>
+            <p>オイル交換は何 km ごと、車検はいつまで。整備と期限の両方から、次の時期を計算して知らせます。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>記録は、あなただけのもの</h2>
+            <p>アカウント登録も広告もありません。記録は端末とご自身の iCloud にだけ保存されます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="kinds-title">
+      <div class="wrap">
+        <h2 class="section-title" id="kinds-title">乗り物に合わせて、記録が変わる</h2>
+        <p class="section-lead">車・バイク・自転車で、見るべき数字は違います。種類ごとに、必要な項目を最初から用意しています。</p>
+        <ul class="kinds">
+          <li>
+            <span class="kind">車</span>
+            <h3>燃費と車検・保険・税</h3>
+            <p>満タン法の燃費、オイルやフィルターの交換、車検・自賠責・任意保険・自動車税の期限。夏冬のタイヤの履き替えも。</p>
+          </li>
+          <li>
+            <span class="kind">バイク</span>
+            <h3>燃費とチェーン</h3>
+            <p>給油と燃費に加えて、チェーンの清掃・注油やたるみの測定、ブレーキパッドの点検を、走った距離で管理します。</p>
+          </li>
+          <li>
+            <span class="kind">自転車</span>
+            <h3>走行と空気圧</h3>
+            <p>燃費の代わりに、走った距離と時間、タイヤの空気圧を記録。チェーン注油やシーラント補充の時期を知らせます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">記録するほど、<br>愛車のことがわかる</h2>
+        <p class="section-lead">毎日の記録は数タップ。時期の計算や集計は、Hangar がやります。</p>
+
+        <article class="feature">
+          <div>
+            <h3>ガレージを開けば、<br>次にやることがわかる</h3>
+            <p>愛車の写真の下に、燃費や次の期限、次の整備までの距離を並べます。写真を撮ると、車体だけを自動で切り抜いて飾れます（処理は端末の中だけで行います）。</p>
+            <ul>
+              <li>車・バイク・自転車をワンタップで切り替え。同じ種類の 2 台目、3 台目も</li>
+              <li>使わない種類は、設定でガレージから隠せます</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_garage_bike.jpg" alt="バイクのガレージ画面。オフロードバイク「Trail 250」の写真と、Trail 250・Super Cub の 2 台の切り替え、総走行距離 13,322 km・平均燃費 31.7 km/L・自賠責まで 20 日のカードが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>満タン法で、<br>燃費を正確に</h3>
+            <p>給油の量と走行距離を残すだけで、満タン法で燃費を計算します。継ぎ足しの給油も、次の満タンでまとめて正しく計算されます。</p>
+            <ul>
+              <li>月ごとの燃費の推移をグラフで</li>
+              <li>今月のガソリン代と、平均単価を自動で集計</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_fuel.jpg" alt="燃費の画面。平均燃費 15.4 km/L の下に 6 月から 11 月までの月ごとの棒グラフ、今月のガソリン代 5,424 円と平均単価 172 円、給油の履歴が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>車検も保険も税金も、<br>期限を見逃さない</h3>
+            <p>車検・自賠責・任意保険・自動車税などの期限を一覧にして、近い順に並べます。期限の 30 日前・7 日前・当日の朝 9 時に通知でお知らせします。</p>
+            <ul>
+              <li>車検証の二次元コードを読み取って、車両の情報と車検の期限を入力</li>
+              <li>オイル交換などは「何 km ごと・何日ごと」で登録すると、残りの距離と日数を表示</li>
+              <li>更新したら、その記録が次の期限につながります</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_service.jpg" alt="整備記録の画面。期限の欄に任意保険あと 40 日、車検あと 142 日、保証（ブレーキの異音修理）あと 152 日、自賠責あと 172 日、自動車税あと 189 日、12 ヶ月点検あと 507 日が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>日常点検は、<br>タップで記録</h3>
+            <p>国の点検基準に沿った日常点検の項目を、OK・注意・NG で記録できます。前回「注意」だった項目は、次の点検で目立つように引き継ぎます。</p>
+            <ul>
+              <li>「月 1 の点検」など、自分のチェックリストも作れます</li>
+              <li>見つかった不具合は、そのまま整備の記録に残せます</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_checklist.jpg" alt="日常点検の画面。ブレーキ・タイヤなどの区分ごとに点検項目が並び、ブレーキの 3 項目は OK、タイヤの空気圧は注意が選ばれている。下に「未チェック 6・スライドして記録」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>タイヤの溝を測って、<br>交換時期を予測</h3>
+            <p>タイヤやチェーンを「装着品」として登録し、溝の深さやチェーンのたるみ・伸びを記録できます。測った値の変化から、限度に届くまでの距離を予測します。</p>
+            <ul>
+              <li>夏タイヤとスタッドレスの履き替えを、セットごとの走行距離と保管場所と一緒に</li>
+              <li>4 本それぞれの溝の深さを記録してグラフに</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_component.jpg" alt="夏タイヤの詳細画面。溝の深さ 4 mm・良好、付けてから走った距離 23,000 km、限度までの予測 約 13,766 km の下に、溝の深さの推移のグラフと 4 本ごとの測定の履歴が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>オイルもフィルターも、<br>在庫まで管理</h3>
+            <p>買い置きの部品を、数量と保管場所ごとに管理できます。少なくなると「残りわずか」、切れると「要補充」と表示します。</p>
+            <ul>
+              <li>部品のバーコードを読み取って登録</li>
+              <li>オイルの粘度やタイヤのサイズなど、愛車の規格に合う部品で絞り込み</li>
+              <li>整備の記録に使った部品を残すと、在庫が減ります</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_parts.jpg" alt="部品在庫の画面。エンジンオイル 1L が 3 本で残りわずか、オイルフィルターが 1 個で残りわずか、ブレーキパッド（前）が 0 組で要補充、インナーチューブ 4 本などが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>維持費が、<br>1 km あたりまで見える</h3>
+            <p>燃料・整備・修理などの費用を、年ごと・月ごとに集計します。走った距離から、1 km あたりの維持費も計算します。</p>
+            <ul>
+              <li>整備の記録は、整備手帳の PDF や CSV として書き出せます</li>
+              <li>CSV は Excel や Numbers で開けます</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/08_cost.jpg" alt="維持費の画面。2026 年の合計 98,691 円、1 km あたり 16 円、走った距離 6,098 km、月ごとの棒グラフ、燃料・修理・オイルの内訳が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>自転車は、<br>走った距離で整備する</h3>
+            <p>ロードバイクも通勤の自転車も。走行を記録すると、チェーン注油やチェーン交換、シーラント補充、電動変速の充電の時期を知らせます。</p>
+            <ul>
+              <li>前後のタイヤの空気圧も、走行と一緒に記録</li>
+              <li>チューブレスや電動変速など、愛車の装備に合わせた項目</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/09_garage_bicycle.jpg" alt="自転車のガレージ画面。黒いロードバイク「Road 700C」の写真と、今月の走行 499 km、シーラント補充まで 10 日、電動変速の充電まで 5 日のカードが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="section-title" id="more-title">毎日の手間を減らす、細かな機能</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>ウィジェット</h3>
+            <p>ホーム画面とロック画面で、次の期限や整備、燃費を確認。小・中・大のサイズに対応しています。</p>
+          </div>
+          <div class="card">
+            <h3>ウィジェットから記録</h3>
+            <p>ウィジェットから給油や走行の入力画面を開いたり、整備を「済んだ」にしたりできます。</p>
+          </div>
+          <div class="card">
+            <h3>複数の端末で同期</h3>
+            <p>同じ Apple アカウントの iPhone と iPad で、記録が自動で同じになります。</p>
+          </div>
+          <div class="card">
+            <h3>手放した車両も残せる</h3>
+            <p>売った車両は「手放した」にすると、記録を残したまま切り替えや通知から外せます。</p>
+          </div>
+          <div class="card">
+            <h3>アイコンを選べる</h3>
+            <p>アプリのアイコンを 4 つのデザインから選べます。</p>
+          </div>
+          <div class="card">
+            <h3>iPad でも</h3>
+            <p>大きな画面で、燃費のグラフや整備の記録をゆったり見られます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">愛車の記録は、あなただけのもの</h2>
+        <p class="section-lead" style="margin-bottom: 0;">アカウント登録は不要で、広告もありません。記録は端末の中と、ご自身の iCloud にだけ保存され、開発者がデータを見ることはありません。写真の切り抜きも、バーコードや車検証の読み取りも、端末の中で行います。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">7 日間、すべての機能を試せます</h2>
+        <p class="section-lead">はじめの 7 日間は、すべての機能をお試しいただけます。期間が過ぎても、自動で課金されることはありません。続けて使うときは、買い切りの Hangar Pro を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>7 日間の体験</h3>
+            <p class="plan-sub">始めた日から 7 日間</p>
+            <ul>
+              <li>すべての機能を、そのまま試せます</li>
+              <li>期間が過ぎても自動で課金されません</li>
+              <li>体験中の記録は、購入後もそのまま使えます</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Hangar Pro</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>車・バイク・自転車を何台でも</li>
+              <li>燃費・走行・整備・部品の記録</li>
+              <li>期限と整備の通知</li>
+              <li>ウィジェットとアイコンの切り替え</li>
+              <li>整備手帳の PDF と CSV の書き出し</li>
+              <li>月額の支払いはありません</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hero-note" style="text-align: center;">購入した Hangar Pro は、同じ Apple アカウントのほかの端末でも「購入を復元」で使えます。</p>
+        <p class="notice">燃費・交換時期・限度までの距離は、入力した記録から計算した目安です。車検や点検の時期は、車検証や販売店の案内とあわせてご確認ください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>「いつ替えたっけ？」を、なくそう。</h2>
+        <p>給油と整備を残すだけで、次の時期を前もって知れます。</p>
+        <a class="button store-button" href="https://apps.apple.com/jp/app/id6838275779">App Store で見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
