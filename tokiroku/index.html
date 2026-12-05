@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokiroku - バイトの勤怠と給料計算。掛け持ちのシフトと収入、勉強時間をひとつに</title>
+  <meta name="description" content="掛け持ちのバイトや副業の出勤・退勤をワンタップで記録して、勤務先ごとの給料と今月の見込みを自動で計算するアプリ。深夜・残業・法定休日の割増、締め日と給料日、シフトのカレンダー、勉強時間とやることの記録まで、ひとつのアプリで管理できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tokiroku - バイトの勤怠と給料計算">
+  <meta property="og:description" content="掛け持ちのバイトを、ひとつにまとめて。時間も給料の見込みも、ワンタップで。">
+  <meta property="og:image" content="https://kobako-apps.github.io/tokiroku/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/tokiroku/">
+  <link rel="canonical" href="https://kobako-apps.github.io/tokiroku/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリの主色はイエロー (#FFD400)。白地の文字では薄いので、文字とボタンには濃いオレンジを使う */
+    :root { --accent: #a65300; --accent-soft: #fff1b3; --bg: #f7f6f2; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #ffd400; --accent-soft: #3a3100; --accent-ink: #1f1a00; --bg: #12110d; --surface: #1d1b15; }
+    }
+    :root[data-theme="dark"] { --accent: #ffd400; --accent-soft: #3a3100; --accent-ink: #1f1a00; --bg: #12110d; --surface: #1d1b15; }
+
+    /* 「押す → 計算 → 見込み」の流れ */
+    .flow { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .flow li { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 20px; }
+    .flow .step { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+    .flow h3 { margin: 0 0 6px; font-size: 17px; }
+    .flow p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+    @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
+
+    /* 公開前は App Store へのリンクを出さない */
+    .soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+            background: var(--accent-soft); color: var(--ink); font-size: 17px; font-weight: 600; }
+
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Tokiroku</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#study">勉強とやること</a>
+        <a class="optional" href="#pricing">Tokiroku Pro</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">バイトの勤怠と給料計算</span>
+          <h1>掛け持ちの<wbr>バイトを、<br>ひとつに<wbr>まとめて。</h1>
+          <p class="lead">「今月、全部でいくらになるんだろう」。勤務先ごとに締め日も時給も違うと、すぐにはわかりません。Tokiroku（トキロク）は、勤務先ごとのボタンで出勤と退勤を記録するだけで、時間と給料をまとめて計算するアプリです。シフトの予定から今月の見込みまで出るので、働きすぎや年収の壁にも早めに気づけます。</p>
+          <span class="soon">App Store で近日公開</span>
+          <p class="hero-note">iPhone・iPad（iOS 26 以上）／アカウント登録は不要です</p>
+        </div>
+        <div class="device">
+          <img src="images/01_home.jpg" alt="Tokiroku のホーム画面。出勤前の欄にカフェ・塾・配達・Web 制作・引越しの5つの勤務先が色分けされたボタンで並び、それぞれに「出勤」がある。その下に今日のやること 1/4 完了と、授業の準備などのタスクが並んでいる" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>出勤も退勤も、ワンタップ</h2>
+            <p>勤務先ごとに色分けしたボタンで、出勤・休憩・退勤を記録。ウィジェットやロック画面からも押せます。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>給料は、働き方に合わせて自動で</h2>
+            <p>時給・日給・出来高・業務委託に対応。深夜や残業の割増も、勤務先ごとの締め日で計算します。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>勉強とやることも、同じアプリで</h2>
+            <p>仕事と勉強を、同じ「時間の記録」で扱います。科目ごとの勉強時間も、やることの実績も残せます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 class="section-title" id="flow-title">押すだけで、今月の見込みまで。</h2>
+        <p class="section-lead">記録はボタンを押すだけ。計算と集計は、アプリにまかせられます。</p>
+        <ol class="flow">
+          <li>
+            <span class="step">1. 記録する</span>
+            <h3>勤務先のボタンを押す</h3>
+            <p>出勤・休憩・退勤をワンタップで。押し忘れても、あとから時刻を直せます（直した履歴も残ります）。</p>
+          </li>
+          <li>
+            <span class="step">2. 計算する</span>
+            <h3>割増まで自動で計算</h3>
+            <p>1日8時間・週40時間を超えた残業、深夜、法定休日の割増を、勤務先の設定に合わせて計算します。</p>
+          </li>
+          <li>
+            <span class="step">3. 見通す</span>
+            <h3>今月と給料日の見込み</h3>
+            <p>この先のシフトも含めて、今月いくらになるか、次の給料日にいくら入るかがわかります。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">「今月いくら？」に、<br>すぐ答えられる</h2>
+        <p class="section-lead">勤務先がいくつあっても、時間と給料をひとつにまとめます。</p>
+
+        <article class="feature">
+          <div>
+            <h3>今月の収入の見込みが、<br>ひと目でわかる</h3>
+            <p>レポートには、今月の収入の見込みと、日別の時間、週ごとの合計が並びます。これから入っているシフトの分も見込みに含めます。</p>
+            <ul>
+              <li>週40時間を超えた週や、掛け持ちで長く働いた日をお知らせ</li>
+              <li>経費を記録して、実質の時給を計算</li>
+              <li>勤怠表を PDF と CSV に書き出し</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_report.jpg" alt="レポート画面。2026年12月の収入の見込みが ¥120,074 と大きく表示され、勤務先ごとの色の帯、日別の時間の棒グラフ、週ごとの合計時間が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>残業の割増も、<br>内訳まで見える</h3>
+            <p>1日の記録を開くと、実働の時間と、所定内・残業・深夜の内訳、基本の給料と割増、交通費が並びます。「なぜこの金額なのか」を、自分で確かめられます。</p>
+            <ul>
+              <li>休憩を打刻しなかった日は、法定どおりの休憩を自動で引く</li>
+              <li>記録を直したときは、修正の履歴を残す</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_entry.jpg" alt="記録の編集画面。カフェの 9:00 から 19:00 の勤務で、休憩 13:00〜14:00。計算の内訳に実働 9:00、所定内 8:00、普通残業 1:00、基本 ¥10,800、残業の割増 ¥300、交通費 ¥480、合計 ¥11,580 と表示されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>次の給料日に、<br>いくら入るか</h3>
+            <p>締め日と支払日を勤務先ごとに設定すると、これからの給料日と金額の見込みを一覧にします。届いた給与明細の金額を入れて、見込みと比べることもできます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_paydays.jpg" alt="給料日の一覧。12/25 にカフェ約 ¥62,154、塾約 ¥57,320、配達約 ¥19,150、引越し約 ¥14,179、1/25 にカフェと塾、1/31 と 2/28 に Web 制作 ¥45,000 と、給料日ごとの見込みが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>シフトも休みも、<br>カレンダーにまとめて</h3>
+            <p>シフトをカレンダーに登録すると、勤務先ごとの色で1か月の予定がわかります。授業やテスト期間など、入れない時間も一緒に表示します。</p>
+            <ul>
+              <li>よく使う時間帯はテンプレートにして、繰り返しの予定もまとめて登録</li>
+              <li>シフト表を撮影して、予定を読み取って登録</li>
+              <li>カレンダーアプリへの書き出しと、シフト前の通知</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_calendar.jpg" alt="カレンダー画面。2026年12月の月表示で、日付の下に勤務先ごとの色の印があり、水曜と金曜は入れない日として灰色、22日以降の何日かは避けたい日として点線で囲まれている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>時給も割増も、<br>勤務先ごとに設定</h3>
+            <p>勤務先ごとに、時給・日給・出来高・業務委託（月額や精算幅、時間単価）から選べます。深夜・残業の割増率、土日や早朝の加算、交通費も設定できます。</p>
+            <ul>
+              <li>時給の改定日を入れれば、前後で分けて計算</li>
+              <li>月60時間を超えた残業、週40時間を超えた分の扱いにも対応</li>
+              <li>有給休暇の付与と残りの日数、希望休や独自の休みも記録</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_workplace.jpg" alt="勤務先「カフェ」の編集画面。時給 ¥1,150、交通費（1日）¥480。割増の欄に土日の時給加算 ¥50、深夜（22〜5時）25%、残業 25%、残業になるまで 8 時間、週40時間を超えた分も残業にするがオン、法定休日は日曜と並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="study" aria-labelledby="study-title">
+      <div class="wrap">
+        <h2 class="section-title" id="study-title">勉強とやることも、<br>同じアプリで</h2>
+        <p class="section-lead">ホームの「仕事 / 勉強」を切り替えるだけ。バイトと勉強を両立する毎日を、ひとつのアプリで振り返れます。</p>
+
+        <article class="feature">
+          <div>
+            <h3>勉強の時間も、<br>目標と並べて見える</h3>
+            <p>科目ごとのボタンで勉強時間を記録します。1日の目標に対して今どこまで進んだか、試験日までの進み具合も確かめられます。</p>
+            <ul>
+              <li>続けて勉強した日数を表示</li>
+              <li>週の目標と、今週の合計</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/08_home-study.jpg" alt="勉強モードのホーム画面。今日の勉強 0:00 / 2:00 と 19日連続のバッジ、今週 6:45 / 14:00 の表示があり、英語と簿記の科目に「スタート」のボタン、その下にポモドーロで集中するボタンと今日のやることが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>ポモドーロで、<br>集中と休憩をくり返す</h3>
+            <p>科目と取り組むやることを選んで、タイマーを始めるだけ。集中した時間は勉強の記録に、休憩は休憩として残ります。</p>
+            <ul>
+              <li>25分・50分・15分・90分から選べて、細かく変更も可能</li>
+              <li>休憩のあと自動で再開、区切りごとに通知</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/09_pomodoro-study.jpg" alt="ポモドーロの画面。科目に簿記と英語、取り組むタスクに授業の準備・単語を50個おぼえる・仕訳の練習 第3回、集中と休憩に 25分・50分・15分・90分の選択肢があり、「集中をはじめる」のボタンと細かい設定が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>やることと時間を、<br>いっしょに記録</h3>
+            <p>やることに見込みの時間を付けて、タイマーで実績を残せます。見込みと実際の時間を比べられるので、時間の使い方が見えてきます。</p>
+            <ul>
+              <li>プロジェクト、チェックリスト、繰り返し、リマインダーに対応</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_tasks.jpg" alt="タスク画面。週の日付の帯の下に、12月5日土曜日 1/4 完了・0:25 / 1:45 の進み具合があり、授業の準備・単語を50個おぼえる・仕訳の練習 第3回・シフトの希望を出す（完了）のやることが、見込みの時間と再生ボタンつきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="section-title" id="more-title">毎日の手間を減らす、細かな機能</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>自動打刻</h3>
+            <p>決まった時刻やシフトに合わせて、出勤と退勤を自動で記録します。</p>
+          </div>
+          <div class="card">
+            <h3>ウィジェットとロック画面</h3>
+            <p>アプリを開かずに、ホーム画面やロック画面から打刻できます。</p>
+          </div>
+          <div class="card">
+            <h3>年収の壁</h3>
+            <p>今年の収入と、年収の壁までの残り、社会保険の目安をホームに表示します。</p>
+          </div>
+          <div class="card">
+            <h3>打刻忘れのお知らせ</h3>
+            <p>シフトの前や、退勤を押し忘れたときに通知でお知らせします。</p>
+          </div>
+          <div class="card">
+            <h3>稼働報告書 PDF<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>業務委託の月の稼働を、報告書の PDF にまとめて書き出せます。</p>
+          </div>
+          <div class="card">
+            <h3>年間の振り返り<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>1年の働き方を、ヒートマップと月ごとの推移で振り返れます。</p>
+          </div>
+          <div class="card">
+            <h3>端末どうしで同期</h3>
+            <p>iCloud 同期をオンにすると、同じアカウントの iPhone と iPad で記録がそろいます。</p>
+          </div>
+          <div class="card">
+            <h3>バックアップ</h3>
+            <p>記録をファイルに書き出して、あとから読み込めます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">記録は、あなたの端末の中に</h2>
+        <p class="section-lead" style="margin-bottom: 0;">アカウント登録は不要です。勤務や給料の記録は端末の中と、ご自身の iCloud（同期をオンにした場合）にだけ保存され、開発者がデータを見ることはありません。シフト表の写真の読み取りも、端末の中で行います。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは、そのまま使えます</h2>
+        <p class="section-lead">記録・給料の計算・シフト・勉強時間は、お支払いなしで使えます。勤務先や科目を増やしたいときは、買い切りの Tokiroku Pro を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">お支払いなしで使える範囲</p>
+            <ul>
+              <li>勤務先・科目はそれぞれ 2 件まで</li>
+              <li>出勤・退勤の記録と給料の計算</li>
+              <li>シフトのカレンダーと今月の見込み</li>
+              <li>勉強時間・ポモドーロ・やること</li>
+              <li>勤怠表の PDF・CSV の書き出し</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Tokiroku Pro</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>勤務先・科目を何件でも登録</li>
+              <li>業務委託の稼働報告書 PDF</li>
+              <li>年間の振り返り（ヒートマップと月ごとの推移）</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hero-note" style="text-align: center;">購入の前に、Pro の機能を 30 日間試せます。お試しが終わっても、自動で課金されることはありません。</p>
+        <p class="notice">給料・見込み・年収の壁の表示は、入力した設定と記録から計算した目安です。実際の支給額は、勤務先の給与明細でご確認ください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>掛け持ちでも、今月いくらかすぐわかる。</h2>
+        <p>ボタンを押すだけで、時間も給料の見込みも、ひとつにまとまります。</p>
+        <span class="soon">App Store で近日公開</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
