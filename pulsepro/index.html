@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PulsePro - インターバルタイマー。HIIT と筋トレの残り時間を大きく表示</title>
   <meta name="description" content="床に置いたスマホでも読める、大きな残り時間のインターバルタイマー。運動は黄緑、休憩は紫の色の面が減っていくので、離れていても残りが分かります。スクワットや腕立て伏せなど20種目の動く手本、自分で組めるメニュー、週の目標と記録まで。広告なし、会員登録も不要です。">
+  <meta name="apple-itunes-app" content="app-id=6760296104">
   <meta name="theme-color" content="#0B0B0C">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PulsePro - インターバルタイマー">
@@ -51,10 +52,6 @@
     @media (max-width: 820px) { .phases { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { .phases { grid-template-columns: 1fr; } }
 
-    /* 公開前は App Store へのリンクを出さない */
-    .soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
-            background: var(--accent); color: var(--accent-ink); font-size: 17px; font-weight: 700; }
-
     .plan.featured { background: linear-gradient(180deg, var(--surface) 0%, #1b2108 100%); }
     .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
   </style>
@@ -79,7 +76,7 @@
           <span class="eyebrow">HIIT・筋トレのインターバルタイマー</span>
           <h1>離れても<wbr>読める、<br><em>大きな<wbr>残り時間。</em></h1>
           <p class="lead">床に置いたスマホの数字が、運動中は小さくて読めない。PulsePro（パルスプロ）は、残り時間を画面いっぱいに見せるインターバルタイマーです。運動は黄緑、休憩は紫。色の面が減っていくので、数字を見なくても、あとどれくらいかが分かります。</p>
-          <span class="soon">App Store で近日公開</span>
+          <a class="button store-button" href="https://apps.apple.com/jp/app/id6760296104">App Store で見る</a>
           <p class="hero-note">iPhone・iPad（iOS 18 以上）／広告なし・会員登録は不要です</p>
           <div class="phase-strip" aria-hidden="true">
             <span class="warm" style="--w:3"></span>
@@ -365,7 +362,7 @@
         <img class="app-icon" src="images/icon.png" alt="">
         <h2>スマホを置いて、<wbr>あとは動くだけ。</h2>
         <p>離れても読める残り時間と動く手本で、毎日の運動を続けやすく。</p>
-        <span class="soon">App Store で近日公開</span>
+        <a class="button store-button" href="https://apps.apple.com/jp/app/id6760296104">App Store で見る</a>
       </div>
     </section>
   </main>
