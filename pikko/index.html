@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pikko - 請求書・見積書・領収書をスマホで作成。インボイス対応</title>
+  <meta name="description" content="見積書を出して、請求書を送って、入金を確かめる。Pikko（ピッコ）は、その流れをスマホとタブレットだけで終わらせる書類作成アプリです。インボイス制度に合わせた請求書、21種類の書類、入金管理と見積の状況、送った書類の控えまで。会員登録は不要で、データは端末の中に保存されます。">
+  <meta name="apple-itunes-app" content="app-id=6785515157">
+  <meta name="theme-color" content="#fffbe3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pikko - 請求書・見積書・領収書作成">
+  <meta property="og:description" content="見積から入金まで、これひとつで。インボイス対応の請求書を、その場で作成。">
+  <meta property="og:image" content="https://kobako-apps.github.io/pikko/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/pikko/">
+  <link rel="canonical" href="https://kobako-apps.github.io/pikko/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アイコンの明るい黄色 (#F7E244) に合わせる。黄色は白地の文字には薄いので、文字とボタンは濃い黄土色にする */
+    :root { --accent: #6f5a00; --accent-soft: #fbf1b0; --accent-ink: #ffffff; --bg: #fffbe3; --yellow: #f7e244; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #f7e244; --accent-soft: #2e2904; --accent-ink: #1a1600; --bg: #110f05; --surface: #1d1a0d; }
+    }
+    :root[data-theme="dark"] { --accent: #f7e244; --accent-soft: #2e2904; --accent-ink: #1a1600; --bg: #110f05; --surface: #1d1a0d; }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1, .section-title, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+    .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--yellow) 62%); color: inherit; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 em { background: none; color: var(--accent); } }
+
+    /* 見積 → 請求 → 入金 の流れ */
+    .flow { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .flow li { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 20px; }
+    .flow .step { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+    .flow h3 { margin: 0 0 6px; font-size: 18px; }
+    .flow p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+    @media (max-width: 820px) { .flow { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .flow { grid-template-columns: 1fr; } }
+
+    /* 書類の種類 */
+    .kinds { list-style: none; margin: 24px auto 0; padding: 0; max-width: var(--content); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .kinds li { background: var(--surface); border: 1px solid var(--hairline); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+    .plan.featured { background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%); }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Pikko</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#after">入金と控え</a>
+        <a class="optional" href="#pricing">Pro</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">請求書・見積書・領収書の作成アプリ</span>
+          <h1>見積から<wbr>入金まで、<br><em>これ<wbr>ひとつで。</em></h1>
+          <p class="lead">見積書を出して、請求書を送って、入金を確かめる。Pikko（ピッコ）は、その流れをスマホとタブレットだけで終わらせる書類作成アプリです。インボイス制度に合わせた請求書を、その場できれいな PDF にできます。</p>
+          <a class="button store-button" href="https://apps.apple.com/jp/app/id6785515157">App Store で見る</a>
+          <p class="hero-note">iPhone・iPad（iOS 18 以上）／会員登録は不要です</p>
+        </div>
+        <div class="device">
+          <img src="images/01_documents.jpg" alt="書類の一覧画面。「グリーンファーム EC」「山本建築 広報物」「さくら珈琲店 店舗ツール」の案件ごとに、見積書・請求書・納品書が件名と金額つきで並び、返事待ち・送付済み・入金済みなどの状況が色のラベルで表示されている" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>インボイスに合わせた請求書</h2>
+            <p>登録番号、税率ごとの合計と消費税を自動で記載。源泉徴収の計算もできます。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>21種類の書類を、ひとつのアプリで</h2>
+            <p>見積書から請求書・領収書への変換もワンタップ。発注書や送付状まで作れます。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>作ったあとの仕事まで</h2>
+            <p>入金待ちと見積の返事待ちをまとめて確認。送った書類の控えも自動で残ります。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 class="section-title" id="flow-title">見積から入金まで、<br>流れのまま進める。</h2>
+        <p class="section-lead">ひとつの案件の書類は、前の書類から作れます。宛名や明細を打ち直す必要はありません。</p>
+        <ol class="flow">
+          <li><span class="step">STEP 1</span><h3>見積書を出す</h3><p>登録した取引先と商品から、宛名と明細をすぐに入力。</p></li>
+          <li><span class="step">STEP 2</span><h3>受注を記録</h3><p>返事待ち・受注・見送りを、見積の状況で管理。</p></li>
+          <li><span class="step">STEP 3</span><h3>請求書に変換</h3><p>見積書からワンタップで請求書に。PDF を共有して送付。</p></li>
+          <li><span class="step">STEP 4</span><h3>入金を確かめる</h3><p>入金を記録したら、領収書にも変換できます。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">きちんとした書類を、<br>その場で。</h2>
+        <p class="section-lead">外出先でも、パソコンを開かずに。仕上がりの PDF を見ながら作れます。</p>
+
+        <article class="feature">
+          <div>
+            <h3>インボイス対応の、<br>きれいな PDF</h3>
+            <p>適格請求書の登録番号、税率ごとの合計と消費税を、書類に自動で記載します。PDF のデザインは12種類から選べて、縦向き・横向きにも対応しています。</p>
+            <ul>
+              <li>税率10%・8%（軽減）に加え、2027年4月からの飲食料品1%にも対応</li>
+              <li>源泉徴収税の計算（100万円を超える部分を含む）</li>
+              <li>消費税を表示しない設定（免税事業者の方向け）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_pdf.jpg" alt="請求書の PDF のプレビュー。宛先は株式会社みなと出版 編集部 御中、御請求金額 ¥488,971（源泉徴収後）。Webサイト制作・ロゴデザイン・写真撮影の明細と、10%対象の小計・消費税・源泉徴収税・差引請求額が並び、右下に社印が押されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>印影やロゴは、<br>ドラッグで好きな位置に</h3>
+            <p>社印・決裁者印・担当者印・会社ロゴを登録して、書類の好きな位置に置けます。大きさはスライダーで調整。縦向きと横向きは、別々に保存されます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_placement.jpg" alt="配置の調整画面。書類のひな形の上に会社ロゴ、丸い担当者印、社印が置かれ、選んだ社印が青い枠で囲まれている。下に社印のサイズのスライダーと、十字キー・スナップのボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>見積書から送付状まで、<br>21種類の書類に</h3>
+            <p>見積・納品・請求の書類から、発注・注文の書類、経費精算書や封筒まで。書類の種類を選ぶだけで、その書類に必要な項目がそろいます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_kinds.jpg" alt="新規作成の画面。「見積・納品・請求」の欄に見積書・見積依頼書・納品書・請求書・合計請求書・納品請求書・適格返還請求書・適格簡易請求書、「発注・注文」の欄に発注書・注文書・業務委託発注書・発注請書・注文請書・受領書が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <ul class="kinds" aria-label="作れる書類">
+          <li>見積書</li><li>見積依頼書</li><li>納品書</li><li>請求書</li><li>合計請求書</li><li>納品請求書</li><li>適格返還請求書</li><li>適格簡易請求書</li><li>領収書</li><li>発注書</li><li>注文書</li><li>業務委託発注書</li><li>発注請書</li><li>注文請書</li><li>受領書</li><li>検収書</li><li>経費精算書</li><li>仕入明細書</li><li>FAX送付状</li><li>書類送付状</li><li>封筒</li>
+        </ul>
+
+        <article class="feature">
+          <div>
+            <h3>仕上がりの PDF を、<br>サムネイルで一覧</h3>
+            <p>書類の一覧は、リストとサムネイルを切り替えられます。見積書も請求書も、開かずに中身を確かめられます。案件ごとのグループ分けで、取引先の書類がまとまります。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_thumbnails.jpg" alt="書類の一覧をサムネイル表示にした画面。「グリーンファーム EC」の案件の見積書・請求書・納品書が、PDF の縮小画像として2列に並び、その下に件名・宛先・日付・金額と状況のラベルが表示されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="after" aria-labelledby="after-title">
+      <div class="wrap">
+        <h2 class="section-title" id="after-title">送ったあとも、<br>見落とさない。</h2>
+        <p class="section-lead">書類を作って終わりではありません。入金、見積の返事、送った書類の控えまで、ひとつのアプリで。</p>
+
+        <article class="feature">
+          <div>
+            <h3>入金待ちを、<br>もう見落とさない</h3>
+            <p>入金管理では、未入金の請求書を「期限切れ」「7日以内」に分けて表示します。一部入金や振込手数料の差し引きも記録できます。</p>
+            <ul>
+              <li>支払期限の通知（請求書ごとにオン・オフ）</li>
+              <li>入金のお願いの文面を、書類の内容から作成</li>
+              <li>締め日・支払日から支払期限を自動で計算（土日祝日の調整つき）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_payments.jpg" alt="入金管理の画面。未回収サマリーに未入金合計 ¥1,068,271、期限超過 ¥488,971、7日以内 ¥83,920。その下に期限超過の株式会社みなと出版、7日以内に期限のさくら珈琲店、その他の未入金の株式会社グリーンファームと佐藤 健一が、金額と期限日つきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>見積の返事待ちも、<br>まとめて管理</h3>
+            <p>出した見積書を、返事待ち・受注・見送り・有効期限切れに分けて表示します。返事待ちの件数と金額の合計も、ひと目で分かります。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_estimates.jpg" alt="見積の状況の画面。返事待ちの見積 2件・金額の合計 ¥478,500。有効期限切れの株式会社みなと出版 ¥148,500、返事待ちの株式会社グリーンファーム ¥330,000、受注のさくら珈琲店 ¥88,000、見送りの山本建築設計事務所 ¥462,000 が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>送った書類の控えを、<br>自動で保存</h3>
+            <p>PDF を共有すると、その時点の書類を控えとして保存します。あとで請求書を直しても、相手に渡した内容がそのまま残ります。電子帳簿保存法に合わせて、日付・金額・取引先で探せます。</p>
+            <ul>
+              <li>控えは、PDF と一覧の CSV でまとめて書き出し</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/09_sentCopies.jpg" alt="送付した書類の控えの画面。5件の控えが、取引先・書類の種類と番号・日付・PDF を共有した日時・金額つきで並び、下に取引先・金額・書類番号で探す検索欄がある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>月ごとの売上と、<br>消費税の目安</h3>
+            <p>売上レポートでは、月ごとの売上と、税率ごとの課税売上・消費税の目安を表示します。2割特例・簡易課税の目安も、その場で確かめられます。</p>
+            <ul>
+              <li>会計ソフトに取り込める仕訳の CSV を、ソフトの形式に合わせて書き出し</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/08_report.jpg" alt="売上レポートの画面。2026年の請求件数 9件・請求合計（税込）¥1,830,300・入金済み ¥682,000。月別売上の棒グラフの下に、消費税の目安として10%対象・8%対象（軽減）・課税売上高・売上に係る消費税額が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>受け取った請求書は、<br>撮るだけで読み取り</h3>
+            <p>OCR 取込では、カメラ・写真・PDF から、請求書の取引先名・日付・金額・明細を読み取ります。読み取りは端末の中で行い、画像を外に送ることはありません。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/10_ocr.jpg" alt="OCR 取込の画面。読み取った請求書 4件・明細 6行。文具のまるやま、クラウドホスト株式会社、フォトスタジオ光、株式会社あおば印刷の請求書が、日付と金額つきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="section-title" id="more-title">毎日の作業を、少しずつ減らす</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>取引先と商品の登録</h3>
+            <p>宛名・敬称・支払条件、商品の単価と税率を登録して、書類にすぐ入れられます。連絡先から取引先を追加することもできます。</p>
+          </div>
+          <div class="card">
+            <h3>テンプレートと定期請求</h3>
+            <p>よく使う書類はテンプレートに。毎月の請求書は、決めた日に自動で作成できます。</p>
+          </div>
+          <div class="card">
+            <h3>送付文の作成</h3>
+            <p>書類の内容から、メールにそのまま貼れる送付の文面を作ります。</p>
+          </div>
+          <div class="card">
+            <h3>バックアップと復元</h3>
+            <p>すべてのデータを1つのファイルに書き出して、あとから復元できます。</p>
+          </div>
+          <div class="card">
+            <h3>端末どうしで同期<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>iCloud 同期をオンにすると、同じアカウントの iPhone と iPad で書類がそろいます。</p>
+          </div>
+          <div class="card">
+            <h3>ゴミ箱</h3>
+            <p>削除した書類・取引先・商品は、ゴミ箱から元に戻せます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">書類のデータは、あなたの端末の中に</h2>
+        <p class="section-lead" style="margin-bottom: 0;">会員登録は不要で、広告も解析ツールも入っていません。書類や取引先のデータは端末の中と、ご自身の iCloud（同期をオンにした場合）にだけ保存され、開発者がデータを見ることはありません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは、そのまま試せます</h2>
+        <p class="section-lead">お支払いなしで、書類づくりの流れをひととおり試せます。仕事で使い続けるなら、買い切りの Pikko Pro を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">お支払いなしで使える範囲</p>
+            <ul>
+              <li>書類は 3 件まで作成</li>
+              <li>PDF 出力・OCR 取込・CSV 書き出しなどは、それぞれ 5 回まで</li>
+              <li>入金管理・見積の状況・売上レポート</li>
+              <li>取引先と商品の登録</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Pikko Pro</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>書類の作成数と PDF 出力が無制限</li>
+              <li>OCR 取込・CSV 書き出し・源泉徴収の計算</li>
+              <li>12種類すべての PDF デザインと、配置の調整</li>
+              <li>iCloud 同期</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">消費税・源泉徴収・売上の目安は、書類の作成を助けるための計算です。<br>申告や納税は、税理士や税務署にご確認のうえで行ってください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>請求書づくりを、<wbr>スマホひとつで。</h2>
+        <p>インボイス対応の書類から入金の確認まで、Pikko におまかせください。</p>
+        <a class="button store-button" href="https://apps.apple.com/jp/app/id6785515157">App Store で見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
