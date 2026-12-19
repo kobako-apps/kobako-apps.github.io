@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulsePro - インターバルタイマー。HIIT と筋トレの残り時間を大きく表示</title>
+  <meta name="description" content="床に置いたスマホでも読める、大きな残り時間のインターバルタイマー。運動は黄緑、休憩は紫の色の面が減っていくので、離れていても残りが分かります。スクワットや腕立て伏せなど20種目の動く手本、自分で組めるメニュー、週の目標と記録まで。広告なし、会員登録も不要です。">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PulsePro - インターバルタイマー">
+  <meta property="og:description" content="離れても読める、大きな残り時間。動く手本と一緒に、HIIT も筋トレも。">
+  <meta property="og:image" content="https://kobako-apps.github.io/pulsepro/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/pulsepro/">
+  <link rel="canonical" href="https://kobako-apps.github.io/pulsepro/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリは黒地に黄緑 (lime #D4FF3A) と紫 (violet #4B3BFF) の Flow デザインなので、LP も暗い配色に固定する。
+       黄緑は白地では読めないため、明るい配色は用意しない */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --accent: #d4ff3a; --accent-soft: #232b05; --accent-ink: #0b0b0c;
+      --bg: #0b0b0c; --surface: #151517; --ink: #f4f4f0; --ink-sub: #9a9a94;
+      --hairline: rgba(255, 255, 255, 0.1);
+      --violet: #4b3bff; --violet-text: #a99fff;
+    }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1, .section-title, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+
+    /* ヒーローの下に、メニューの流れを色の帯で見せる（ホームのプリセットの帯と同じ考え方） */
+    .phase-strip { display: flex; gap: 4px; height: 14px; margin: 28px 0 10px; max-width: 460px; }
+    .phase-strip span { flex: var(--w, 1); border-radius: 2px; }
+    .phase-strip .warm { background: #ffb547; }
+    .phase-strip .work { background: var(--accent); }
+    .phase-strip .rest { background: var(--violet); }
+    .phase-strip .cool { background: #3fd0c9; }
+
+    /* 色の凡例 */
+    .phases { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .phases li { border-radius: var(--radius-card); padding: 20px; color: #0b0b0c; }
+    .phases .label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; font-weight: 700; }
+    .phases h3 { margin: 4px 0 6px; font-size: 18px; }
+    .phases p { margin: 0; font-size: 14px; line-height: 1.6; }
+    .phases .work { background: var(--accent); }
+    .phases .rest { background: var(--violet); color: #fff; }
+    .phases .warm { background: #ffb547; }
+    .phases .cool { background: #3fd0c9; }
+    @media (max-width: 820px) { .phases { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .phases { grid-template-columns: 1fr; } }
+
+    /* 公開前は App Store へのリンクを出さない */
+    .soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+            background: var(--accent); color: var(--accent-ink); font-size: 17px; font-weight: 700; }
+
+    .plan.featured { background: linear-gradient(180deg, var(--surface) 0%, #1b2108 100%); }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">PulsePro</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#records">記録</a>
+        <a class="optional" href="#pricing">Pro</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">HIIT・筋トレのインターバルタイマー</span>
+          <h1>離れても<wbr>読める、<br><em>大きな<wbr>残り時間。</em></h1>
+          <p class="lead">床に置いたスマホの数字が、運動中は小さくて読めない。PulsePro（パルスプロ）は、残り時間を画面いっぱいに見せるインターバルタイマーです。運動は黄緑、休憩は紫。色の面が減っていくので、数字を見なくても、あとどれくらいかが分かります。</p>
+          <span class="soon">App Store で近日公開</span>
+          <p class="hero-note">iPhone・iPad（iOS 18 以上）／広告なし・会員登録は不要です</p>
+          <div class="phase-strip" aria-hidden="true">
+            <span class="warm" style="--w:3"></span>
+            <span class="work" style="--w:2"></span><span class="rest"></span>
+            <span class="work" style="--w:2"></span><span class="rest"></span>
+            <span class="work" style="--w:2"></span><span class="rest"></span>
+            <span class="work" style="--w:2"></span><span class="rest"></span>
+            <span class="work" style="--w:2"></span><span class="rest"></span>
+            <span class="cool" style="--w:3"></span>
+          </div>
+        </div>
+        <div class="device">
+          <img src="images/01_work.jpg" alt="運動中のタイマー画面。「朝の HIIT」のラウンド 5/8、全体の残り 1:42。WORK「全力で」の残り 12 秒が画面いっぱいの大きな数字で表示され、下から黄緑の色の面が数字の半分まで満ちている。上には次の「呼吸を整える 0:10」、下には一時停止とスキップのボタンが並ぶ" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>離れても、残りが分かる</h2>
+            <p>数字は画面いっぱいに。色の面の高さで、あとどれくらいかがひと目で分かります。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>動く手本と、一緒に動ける</h2>
+            <p>スクワットや腕立て伏せなど20種目。人の動きに合わせて、呼吸のタイミングも表示します。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>続けた分が、目に見える</h2>
+            <p>終わったら、きつさを選んでひとことメモ。週の目標と、グラフやカレンダーで振り返れます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="phase-title">
+      <div class="wrap">
+        <h2 class="section-title" id="phase-title">色を見れば、<br>いま何をする時間か分かる。</h2>
+        <p class="section-lead">画面の色は、メニューの区切りごとに変わります。運動中に画面へ近づかなくても、目の端で切り替わりに気づけます。</p>
+        <ul class="phases">
+          <li class="warm">
+            <span class="label">WARMUP</span>
+            <h3>準備運動</h3>
+            <p>体を温めてから、本番へ。</p>
+          </li>
+          <li class="work">
+            <span class="label">WORK</span>
+            <h3>運動</h3>
+            <p>黄緑の面が減っていく間、動き続けます。</p>
+          </li>
+          <li class="rest">
+            <span class="label">REST</span>
+            <h3>休憩</h3>
+            <p>呼吸を整えながら、次の動きを確認。</p>
+          </li>
+          <li class="cool">
+            <span class="label">COOLDOWN</span>
+            <h3>整理運動</h3>
+            <p>最後にゆっくり、体をほぐします。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">運動中に、<br>迷わない。</h2>
+        <p class="section-lead">残り時間、ラウンド、次にやること。必要なことは、ひとつの画面に。</p>
+
+        <article class="feature">
+          <div>
+            <h3>音と声で、<br>画面を見なくても分かる</h3>
+            <p>開始・半分・残り10秒・切り替えを、日本語か英語の音声、または効果音でお知らせします。合図の間だけ音楽を小さくするので、好きな曲を聴きながらでも聞き逃しません。</p>
+            <ul>
+              <li>ラウンドと全体の残り時間を、画面の上にいつも表示</li>
+              <li>ロック画面でも残り時間を確認し、一時停止やスキップができる</li>
+              <li>画面の鍵で、汗をかいた手で触れても止まらない</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_rest.jpg" alt="休憩中のタイマー画面。「全身サーキット」のラウンド 2/4。REST「呼吸を整える」の残り 14 秒の下に紫の色の面が広がり、次の動きとして「手は肩の真下に置く」というコツと、腕立て伏せの姿勢をとる人の手本が表示されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>休む間に、<br>次の動きが分かる</h3>
+            <p>休憩中は、次の種目と気をつける点を先に表示します。「次は何だっけ」と画面をのぞき込まずに、そのまま次の運動へ入れます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_guide.jpg" alt="運動中の手本の画面。WORK「スクワット」の残り 23 秒の横に「しゃがむ・息を吸う」の表示と、1回 5.0 秒の速さを変える − と + のボタン。下の黄緑の面の上で、人がしゃがむ動きの手本が動いている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>手本を見ながら、<br>一緒に動ける</h3>
+            <p>スクワット、腕立て伏せ、プランク、バーピーなど20種目に、動く手本があります。タイマーと同じ画面で人が動き、しゃがむ・戻るに合わせて、息を吸う・吐くのタイミングも表示します。</p>
+            <ul>
+              <li>1回の速さは、自分のペースに合わせて調整</li>
+              <li>脚・上半身・お腹と体幹・全身の部位ごとに、一覧で確認</li>
+              <li>それぞれの種目に、フォームのコツをひとこと</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/10_exercises.jpg" alt="動きの手本の一覧。脚の欄にスクワット「かかとは床につけたまま」、リバースランジ、グルートブリッジ、カーフレイズ、ウォールシット、ジャンプスクワット、上半身の欄に腕立て伏せ、ひざつき腕立て伏せが、動きの絵とコツつきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>メニューは、<br>並べるだけで組める</h3>
+            <p>運動、休憩、準備運動、整理運動のブロックを並べて、繰り返しの回数を決めるだけ。全体の時間と流れが、色の帯でひと目で分かります。</p>
+            <ul>
+              <li>タバタ形式やサーキットのほか、EMOM と AMRAP にも対応（Pro）</li>
+              <li>途中のブロックから試して、その場で直せる</li>
+              <li>作ったメニューは、ファイルにしてほかの人と共有</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/08_editor.jpg" alt="プリセットの編集画面。「全身サーキット」の種類にタバタ / カスタム・EMOM・AMRAP があり、合計 16:00 の下に、準備運動・サーキット ×4・整理運動の流れが色の帯で表示されている。下に準備運動のブロック 2:00 と、「最初から試す」のボタン" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>時間は、<br>数字を打つだけ</h3>
+            <p>時間の入力は数字キーで。1秒から何時間でも、打ったとおりに決まります。±10秒や+1分のボタンで、あとから少しずつ調整することもできます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/09_duration.jpg" alt="時間を設定する画面。黄緑の枠に 1:30:00（1時間30分）と大きく表示され、その下に −10秒・+10秒・+1分・+10分のボタンと、0〜9 と 00 の数字キー、完了のボタンが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="records" aria-labelledby="records-title">
+      <div class="wrap">
+        <h2 class="section-title" id="records-title">続けた分が、<br>ちゃんと残る。</h2>
+        <p class="section-lead">記録は、終わったときに自動で保存されます。あとはきつさを選ぶだけ。</p>
+
+        <article class="feature">
+          <div>
+            <h3>開いたら、<br>すぐ始められる</h3>
+            <p>ホームには、いつものメニューと今週の運動量が並びます。メニューごとの長さと流れが色の帯で分かるので、その日の気分で選んで、すぐに始められます。</p>
+            <ul>
+              <li>途中でやめたメニューは「前回のつづき」から再開</li>
+              <li>はじめから使えるメニューも用意</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_home.jpg" alt="ホーム画面。今週の分数 46、4回 / 目標 4回の表示と、曜日ごとの運動時間の棒グラフ。その下に全身サーキット 16:00、朝の HIIT 3:50、体幹トレーニング 9:45、毎分トレーニング 12:00 のプリセットが、流れを示す色の帯つきで並び、一番下に「前回のつづき 全身サーキット」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>終わったら、<br>きつさとひとことを</h3>
+            <p>ワークアウトが終わると、運動した時間とラウンドを表示して、履歴に保存します。どれくらいきつかったかを10段階で選び、ひとことメモを残せます。</p>
+            <ul>
+              <li>週の目標を達成したら、その場でお知らせ</li>
+              <li>完了したワークアウトを、ヘルスケアにも保存（任意）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_complete.jpg" alt="ワークアウト完了の画面。全身サーキットの 16:00 が大きく表示され、「履歴に保存しました」「今週の目標を達成 4回 / 目標 4回」の下に、4 ラウンド・運動 8:00・26 ブロック。「どうだった？」の 1〜10 から 8（かなりきつい）が選ばれ、メモに「先週より深くしゃがめた」と入っている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>週の目標で、<br>無理なく続ける</h3>
+            <p>統計では、今週の運動時間と回数、きつさの平均を、先週と比べて表示します。週の目標を達成した週が続くと、連続の数が増えていきます。1日休んでも途切れません。</p>
+            <ul>
+              <li>週・月・年のグラフと、過去12週のマス目</li>
+              <li>きつさの推移で、追い込みすぎにも気づける</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_insights.jpg" alt="統計の画面。今週の分数 46 と「先週の同じ時点より 20分」、4回・平均 RPE 7.2・最長 16:00。「今週の目標を達成 週4回・12週連続で達成中」の下に、日ごとの時間の棒グラフがきつさの色分けで並び、過去12週の運動をマス目で示している" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>履歴は、<br>カレンダーで振り返る</h3>
+            <p>運動した日がカレンダーに色で並びます。メニューやきつさで絞り込んだり、メモの言葉で探したりできます。</p>
+            <ul>
+              <li>あとから時間やメモを直せる</li>
+              <li>履歴は CSV で書き出し</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_journal.jpg" alt="履歴の画面。2026年12月のカレンダーで運動した日が黄緑に塗られ、11回・121分の合計。その下に全身サーキット・毎分トレーニング・RPE 8〜 の絞り込みと、12月17日の全身サーキット 16:00（メモ「先週より深くしゃがめた」）などの記録が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="section-title" id="more-title">毎日の使い方に合わせて</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>ウィジェットとショートカット</h3>
+            <p>ホーム画面のウィジェット、コントロールセンター、ショートカットや Siri から、メニューを始められます。</p>
+          </div>
+          <div class="card">
+            <h3>ロック画面でも</h3>
+            <p>画面を消していても、ロック画面に残り時間と次の内容を表示します。</p>
+          </div>
+          <div class="card">
+            <h3>ヘルスケアに保存</h3>
+            <p>オンにすると、完了したワークアウトをヘルスケアに保存します。履歴で直した内容も反映されます。</p>
+          </div>
+          <div class="card">
+            <h3>アイコンを選べる</h3>
+            <p>設定の「見た目」から、アプリのアイコンを好きなデザインに変えられます。</p>
+          </div>
+          <div class="card">
+            <h3>パームストップ<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>画面に触れず、手をかざすだけで一時停止と再開ができます。</p>
+          </div>
+          <div class="card">
+            <h3>光の合図<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>切り替わりを、画面の点滅と背面ライトでもお知らせします。音を出せない場所でも安心です。</p>
+          </div>
+          <div class="card">
+            <h3>端末どうしで同期<span class="tag" style="margin-left:8px">Pro</span></h3>
+            <p>iCloud 同期をオンにすると、同じアカウントの iPhone と iPad で、メニューと記録がそろいます。</p>
+          </div>
+          <div class="card">
+            <h3>日本語と英語</h3>
+            <p>画面も読み上げの声も、日本語と英語に対応しています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">記録は、あなたの端末の中に</h2>
+        <p class="section-lead" style="margin-bottom: 0;">会員登録は不要で、広告も解析ツールも入っていません。メニューと記録は端末の中と、ご自身の iCloud（同期をオンにした場合）にだけ保存され、開発者がデータを見ることはありません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは、そのまま使えます</h2>
+        <p class="section-lead">タイマー、動く手本、履歴と統計は、お支払いなしで使えます。メニューを増やしたいときは、買い切りの Pro を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">お支払いなしで使える範囲</p>
+            <ul>
+              <li>タイマーとロック画面の表示</li>
+              <li>20種目の動く手本</li>
+              <li>履歴・統計・ヘルスケアへの保存</li>
+              <li>自作のメニューは 2 件まで（1 グループ・5 ブロックまで）</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>PulsePro Pro</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>自作のメニュー・グループ・ブロックを無制限に</li>
+              <li>EMOM と AMRAP のメニュー</li>
+              <li>iCloud 同期</li>
+              <li>パームストップと光の合図</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">手をかざす操作と背面ライトは、対応する端末で使えます。<br>体調がすぐれない時や痛みがある時は、運動を中止してください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>スマホを置いて、<wbr>あとは動くだけ。</h2>
+        <p>離れても読める残り時間と動く手本で、毎日の運動を続けやすく。</p>
+        <span class="soon">App Store で近日公開</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
