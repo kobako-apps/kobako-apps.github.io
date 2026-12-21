@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MitsukAi - 養蜂の点検記録。声で残す内検とダニの管理</title>
+  <meta name="description" content="巣箱の前で、手袋のまま話すだけで点検を記録。MitsukAi（蜜使い）は、群の状態、薬剤の撤去日、採蜜ロット、飼育届の群数まで、蜂場の記録をひとつにまとめる養蜂の点検記録アプリです。ニホンミツバチの重箱にも対応。">
+  <meta name="apple-itunes-app" content="app-id=6809048629">
+  <meta name="theme-color" content="#fff8ea">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MitsukAi - 養蜂の点検記録">
+  <meta property="og:description" content="巣箱の前で、声で点検を記録。群の状態も、次の作業も、ひと目で。">
+  <meta property="og:image" content="https://kobako-apps.github.io/mitsukai/images/icon.png">
+  <meta property="og:url" content="https://kobako-apps.github.io/mitsukai/">
+  <link rel="canonical" href="https://kobako-apps.github.io/mitsukai/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アイコンの黄色 (#FFB739) に合わせる。黄色は白地の文字には薄いので、文字とボタンは濃い琥珀色にする */
+    :root { --accent: #8a5200; --accent-soft: #ffe9bf; --accent-ink: #ffffff; --bg: #fff8ea; --yellow: #ffb739;
+            --hex-good: #5b7f4b; --hex-soon: #e0a32e; --hex-over: #c2552e; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #ffb739; --accent-soft: #33240a; --accent-ink: #1f1400; --bg: #120d04; --surface: #1f190c; }
+    }
+    :root[data-theme="dark"] { --accent: #ffb739; --accent-soft: #33240a; --accent-ink: #1f1400; --bg: #120d04; --surface: #1f190c; }
+
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1, .section-title, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+    .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--yellow) 62%); color: inherit; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 em { background: none; color: var(--accent); } }
+
+    /* 話す → 下書き → 確認して保存 の流れ */
+    .flow { list-style: none; margin: 0 auto; padding: 0; max-width: var(--content); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .flow li { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 20px; }
+    .flow .step { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+    .flow h3 { margin: 0 0 6px; font-size: 18px; }
+    .flow p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+    .flow q { quotes: "「" "」"; font-weight: 700; color: var(--ink); }
+    @media (max-width: 720px) { .flow { grid-template-columns: 1fr; } }
+
+    /* 六角形の色の凡例 */
+    .legend { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; color: var(--ink-sub); }
+    .legend li { display: flex; align-items: center; gap: 6px; }
+    .legend .hex { width: 16px; height: 18px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+
+    .plan.featured { background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%); }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">MitsukAi</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#voice">声で記録</a>
+        <a class="optional" href="#features">機能</a>
+        <a class="optional" href="#pricing">フル解放</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">養蜂の点検記録アプリ</span>
+          <h1>巣箱の前で、<br><em>声で<wbr>点検を<wbr>記録。</em></h1>
+          <p class="lead">巣箱の前で手袋を外してメモを取り、家に帰ってノートに書き写す。MitsukAi（蜜使い）は、その手間を声ひとつで終わらせる養蜂の点検記録アプリです。群の状態、薬剤の撤去日、採蜜ロット、飼育届の群数まで、蜂場の記録をひとつにまとめます。</p>
+          <a class="button store-button" href="https://apps.apple.com/jp/app/id6809048629">App Store で見る</a>
+          <p class="hero-note">iPhone・iPad（iOS 26 以上）／会員登録は不要です</p>
+        </div>
+        <div class="device">
+          <img src="images/01_home.jpg" alt="ホーム画面。「1群が要点検、6群は良好」の見出しの下に、里山の蜂場の天気（14℃・昼なら内検可）と、里山の蜂場・川沿いの蜂場の群が六角形で並び、点検から7日以内は緑、14日以内は黄、超過は赤で色分けされている。下に「音声で点検を記録」のボタンがある" width="660" height="1434">
+        </div>
+      </div>
+    </section>
+
+    <section class="points" aria-label="特長">
+      <div class="wrap">
+        <ul>
+          <li>
+            <span class="num">1</span>
+            <h2>手袋のまま、声で記録</h2>
+            <p>話した内容を女王・貯蜜・ダニ数などの項目に振り分けて下書きに。確かめてから保存します。</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h2>群の様子が、ひと目で</h2>
+            <p>点検の間隔を六角形の色でお知らせ。貯蜜・蜂量・ダニ数の推移も群ごとに追えます。</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h2>採蜜から届出まで</h2>
+            <p>薬剤の撤去日、採蜜ロット、蜜源の開花、飼育届の群数まで、蜂場の記録をひとつに。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="voice" aria-labelledby="voice-title">
+      <div class="wrap">
+        <h2 class="section-title" id="voice-title">話すだけで、<br>点検の下書きに。</h2>
+        <p class="section-lead">面布をかぶったまま、巣枠を持ったまま。気づいたことをそのまま話せば、項目ごとに振り分けます。</p>
+        <ol class="flow">
+          <li><span class="step">STEP 1</span><h3>巣箱の前で話す</h3><p><q>女王見た、貯蜜4、ダニ落下6匹、次回継箱</q>のように、思いついた順で話します。</p></li>
+          <li><span class="step">STEP 2</span><h3>項目に振り分け</h3><p>女王・卵・貯蜜・蜂児・花粉・蜂量・ダニ数に分け、「次回やること」はタスクの候補にします。</p></li>
+          <li><span class="step">STEP 3</span><h3>確かめて保存</h3><p>認識した内容はその場で直せます。聞き違いが、そのまま記録に残りません。</p></li>
+        </ol>
+
+        <article class="feature">
+          <div>
+            <h3>聞き違いは、<br>保存の前に直せる</h3>
+            <p>認識した内容を項目ごとに並べて見せるので、数字を上下するだけで直せます。話した言葉も、そのまま残ります。</p>
+            <ul>
+              <li>文字起こしは端末の中で行い、音声を外に送りません</li>
+              <li>電波の届かない蜂場でも記録できます</li>
+              <li>ロック画面やコントロールセンターからも、点検を始められます</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_voice.jpg" alt="声で記録した点検の確認画面。認識された内容として、女王目視あり・卵確認あり・貯蜜4・蜂児4・花粉3・蜂量5・ダニ数6が並び、次回やることに「継箱」、下に話した言葉のトランスクリプトと「承認して保存」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>手で入れるときも、<br>大きなボタンで</h3>
+            <p>点検の入力は、手袋のままでも押せる大きなボタン。よく使う項目だけの画面と、すべての項目の画面を切り替えられます。</p>
+            <ul>
+              <li>西洋種は巣枠、ニホンミツバチは重箱の段数で記録</li>
+              <li>ダニの数は、落下板・アルコール洗浄などの検査方法ごとに記録</li>
+              <li>巣枠の写真から、貯蜜や王台の見込みを提案（対応する端末のみ。採用は確認してから）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_inspection.jpg" alt="点検の編集画面。「よく使う」と「すべて」の切り替えの下に、女王（見た・見ていない・未確認）、卵（あり・なし・未確認）、貯蜜と蜂量の1〜5の大きなボタン、バロア数12匹と落下板の選択が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">群の変化も、<br>次にやることも。</h2>
+        <p class="section-lead">点検した記録が、群ごとの推移と、忘れてはいけない作業につながります。</p>
+
+        <article class="feature">
+          <div>
+            <h3>群の様子は六角形で、<br>1年は数字でふり返る</h3>
+            <p>ホームでは、蜂場ごとの群を六角形で並べ、最後の点検からの日数を色でお知らせします。点検の間隔が空いた群は、ひと目で分かります。</p>
+            <ul class="legend" aria-label="色の意味">
+              <li><span class="hex" style="background: var(--hex-good)"></span>7日以内</li>
+              <li><span class="hex" style="background: var(--hex-soon)"></span>14日以内</li>
+              <li><span class="hex" style="background: var(--hex-over)"></span>間隔が空いた群</li>
+            </ul>
+            <p>分析の画面では、蜜源の開花と1年の採蜜量をまとめてふり返れます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_analytics.jpg" alt="分析の画面。蜜源と開花として、レンゲ（今年3月28日・咲き始め、去年4月2日）・ミカン・ソバが並び、その下に年間の集計として採蜜ロット1件と年間採蜜量2.4kgが表示されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>群ごとの変化を、<br>1画面で追える</h3>
+            <p>貯蜜・蜂量・ダニ数の推移を小さなグラフで。点検、投薬、給餌、採蜜を1本のタイムラインにまとめます。</p>
+            <ul>
+              <li>女王の導入時期とマーク色</li>
+              <li>端末上の AI で、これまでの記録から群の様子を要約（対応する端末のみ）</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_hive.jpg" alt="1番の群の画面。セイヨウミツバチ・巣枠8枚、女王は2026年〜・黄マーク。貯蜜5/5、蜂量4/5、バロア12匹の推移の小さなグラフの下に、採蜜・点検・投薬（アピバール 10月22日に撤去済み）のタイムラインが並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>薬剤の撤去も、<br>もう忘れない</h3>
+            <p>薬剤を記録すると、撤去日のタスクを自動で作ります。点検で話した「次回やること」もタスクに。期限の日には通知でお知らせします。</p>
+            <ul>
+              <li>群・蜂場ごとのタスクを期限つきで管理</li>
+              <li>ロック画面とホーム画面のウィジェット</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_tasks.jpg" alt="タスクの画面。未完了として「7番のダニを再検査する」「2番を点検する」「巣門の草刈りをする（川沿いの蜂場）」「メントールを撤去/交換（2番）」「越冬用の砂糖を用意する」が期限日つきで並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="season-title">
+      <div class="wrap">
+        <h2 class="section-title" id="season-title">採蜜も、蜜源も、<br>届出も。</h2>
+        <p class="section-lead">1年を通した蜂場の仕事を、記録からふり返れます。</p>
+
+        <article class="feature">
+          <div>
+            <h3>蜜源の開花を、<br>毎年の記録に</h3>
+            <p>レンゲやミカンの咲き始めを記録すると、去年の時期と並べて表示します。積算温度から開花の目安も出すので、流蜜期に備えられます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_bloom.jpg" alt="すべての蜜源の画面。記録のある蜜源として、レンゲ（今年3月28日・咲き始め、去年4月2日）、ミカン（5月3日）、ソバ（9月10日）が並び、その下にニセアカシア・サクラ・ナノハナ・クリ・トチノキ・シナノキなどの蜜源がある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>採蜜から瓶詰めまで、<br>ロットで管理</h3>
+            <p>採蜜量と糖度を記録し、瓶詰めをロット番号で管理します。表示ラベルに書く項目もまとめて確かめられます。</p>
+            <ul>
+              <li>採蜜の前後に使った薬剤を照合し、休薬の確認をうながします</li>
+              <li>1年の採蜜量を、分析の画面でふり返り</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/09_lot.jpg" alt="採蜜ロット 261220-01 の画面。採蜜日2026年12月20日、採蜜量2,400g、アカシア。充填は8本・1本あたり300g・賞味期限2028/12/20。投薬の残留突合で「採蜜前後に該当する投薬は見つかりませんでした」と表示され、下にラベル表示の欄がある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>飼育届の群数も、<br>自動で集計</h3>
+            <p>蜜蜂飼育届に書く群数を、蜂場ごと・品種ごとに集計します。次の提出期限までの日数も表示し、届出用のまとめを共有できます。</p>
+            <ul>
+              <li>分蜂の待ち箱、獣害などの被害、転飼の予定も蜂場ごとに記録</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/08_compliance.jpg" alt="蜜蜂飼育届の画面。次回提出期限2027年1月31日・あと41日。現在の飼育状況として、里山の蜂場がセイヨウ3群・ニホン1群、川沿いの蜂場がセイヨウ2群・ニホン1群、合計7群と表示され、下に「届出用サマリーを共有」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>蜂場ごとに、<br>仲間と記録を共有</h3>
+            <p>家族や仲間を蜂場に招待すると、同じ記録を見ながら、それぞれの端末で点検を書き込めます。閲覧だけの参加も選べます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/10_apiary.jpg" alt="里山の蜂場の画面。鹿児島県奄美市の蜂場に1番から4番の群が並び、その下に「この蜂場を共有」のボタンと、分蜂待ち箱「裏山の梅の木の下」の記録がある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">記録は、あなたの端末と iCloud に</h2>
+        <p class="section-lead" style="margin-bottom: 0;">会員登録は不要で、広告も解析ツールも入っていません。記録は端末の中と、ご自身の iCloud にだけ保存され、開発者が中身を見ることはありません。声の文字起こしも、端末の中で行います。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは2群から、そのまま試せます</h2>
+        <p class="section-lead">2群までは、購入なしですべての機能を使えます。3群目からは、買い切りの「フル解放」を。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">購入なしで使える範囲</p>
+            <ul>
+              <li>2群まで、すべての機能</li>
+              <li>声での点検の記録</li>
+              <li>蜂場の共有・ウィジェット・通知</li>
+              <li>見本データで、使い方を試せます</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>フル解放</h3>
+            <p class="plan-sub">買い切り（1 回のお支払い）</p>
+            <ul>
+              <li>群数の上限がなくなります</li>
+              <li>一度の購入でずっと使えます</li>
+              <li>ファミリー共有に対応</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">飼育届の群数・休薬の確認・開花の目安は、記録から計算した目安です。<br>届出や出荷の判断は、都道府県の案内や薬剤の添付文書に従ってください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>点検の記録を、<wbr>声ひとつで。</h2>
+        <p>巣箱の前から採蜜・届出まで、蜂場の記録は MitsukAi におまかせください。</p>
+        <a class="button store-button" href="https://apps.apple.com/jp/app/id6809048629">App Store で見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
