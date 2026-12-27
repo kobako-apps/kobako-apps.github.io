@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PitNote - 整備工場のための、車検と整備の記録帳</title>
+  <meta name="description" content="PitNote は、町の自動車整備工場のための iPhone・iPad アプリです。車検の期日と連絡の状況、車検証、整備の伝票、見積書と請求書を、ひとつの台帳にまとめます。">
+  <meta name="apple-itunes-app" content="app-id=6770196163">
+  <meta name="theme-color" content="#f3f7fd">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PitNote - 車検も整備も、この一冊に。">
+  <meta property="og:description" content="車検の近い車から順に並び、連絡したかどうかまで残せる。整備工場のための、車両と整備の記録帳です。">
+  <meta property="og:image" content="https://kobako-apps.github.io/pitnote/images/og.jpg">
+  <meta property="og:url" content="https://kobako-apps.github.io/pitnote/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kobako-apps.github.io/pitnote/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリの「台帳」に合わせる。青は操作と選択、赤は期限切れだけに使う */
+    :root { --accent: #1a66d6; --accent-soft: #e6effd; --bg: #f3f7fd; --ink: #132d55; --ink-sub: #51658a;
+      --rule: #c9d8ef; --line: #132d55; --bar: #3787fb; --late: #b3261e; --late-soft: #fdeceb; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #7db0ff; --accent-soft: #1a2c4a; --accent-ink: #081528; --bg: #0b111c; --surface: #141d2c; --ink: #eaf1fc; --ink-sub: #a2b2cc;
+        --rule: #2b3b55; --line: #a9c0e4; --bar: #4c93fb; --late: #ff9088; --late-soft: #3a1c1e; }
+    }
+    :root[data-theme="dark"] { --accent: #7db0ff; --accent-soft: #1a2c4a; --accent-ink: #081528; --bg: #0b111c; --surface: #141d2c; --ink: #eaf1fc; --ink-sub: #a2b2cc;
+      --rule: #2b3b55; --line: #a9c0e4; --bar: #4c93fb; --late: #ff9088; --late-soft: #3a1c1e; }
+    .section { scroll-margin-top: 32px; }
+    /* 見出しは文節の切れ目 (<wbr>) でだけ折り返す */
+    .hero h1, .section-title, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+
+    /* 最後の数文字だけが次の行に落ちないようにする */
+    .section-lead, .notice, .cta p { text-wrap: balance; }
+
+    /* 期日の台帳 */
+    .ledger { max-width: 920px; margin: 0 auto; background: var(--surface); border-top: 3px solid var(--line); box-shadow: var(--shadow); }
+    .months { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 20px 28px 0; list-style: none; }
+    .months li { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 104px; padding: 0 8px 10px; border-left: 1px solid var(--rule); text-align: center; font-size: 13px; line-height: 1.4; color: var(--ink-sub); }
+    .months li:first-child { border-left: 0; }
+    .months i { display: block; height: 14px; border-radius: 3px; background: var(--bar); }
+    .months b { display: block; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .months .over i { background: var(--late); }
+    .months .over, .months .over b { color: var(--late); }
+    .ledger table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); }
+    .ledger th, .ledger td { padding: 12px 8px; text-align: left; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+    .ledger tr > :first-child { padding-left: 28px; }
+    .ledger tr > :last-child { padding-right: 28px; }
+    .ledger thead th { font-size: 13px; font-weight: 400; color: var(--ink-sub); padding-block: 8px; }
+    .ledger tbody th { white-space: nowrap; font-size: 14px; }
+    .ledger tbody th b { font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .ledger td small { display: block; font-size: 13px; color: var(--ink-sub); }
+    .ledger .late { background: var(--late-soft); }
+    .ledger .late th { color: var(--late); }
+    .ledger tbody tr:last-child > * { border-bottom: 0; }
+    .state { display: inline-block; white-space: nowrap; font-size: 13px; font-weight: 700; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink-sub); }
+    .state.todo { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .under { max-width: 920px; margin: 32px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .under h3 { font-size: 17px; line-height: 1.4; margin: 0 0 4px; }
+    .under p { margin: 0; font-size: 15px; color: var(--ink-sub); }
+
+    /* 読み取り方の比較 */
+    .ways { max-width: 920px; margin: 24px auto 0; border-top: 2px solid var(--line); }
+    .ways div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .ways dt { font-weight: 700; }
+    .ways dd { margin: 0; color: var(--ink-sub); font-size: 15px; }
+
+    .tablet { max-width: 720px; margin: 0 auto; padding: 14px; border-radius: 34px; background: #111; box-shadow: var(--shadow), 0 0 0 1px var(--hairline); }
+    .tablet img { width: 100%; border-radius: 22px; }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+
+    @media (max-width: 820px) {
+      .months { padding: 16px 8px 0; }
+      .months li { padding: 0 4px 8px; font-size: 12px; min-height: 92px; }
+      .ledger tr > :first-child { padding-left: 14px; }
+      .ledger tr > :last-child { padding-right: 14px; }
+      .ledger tbody th b { font-size: 24px; }
+      .ledger .plate { display: none; }
+      .under { grid-template-columns: 1fr; gap: 20px; }
+      .ways div { grid-template-columns: 1fr; }
+      .tablet { padding: 8px; border-radius: 20px; }
+      .tablet img { border-radius: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">PitNote</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#due">車検の期日</a>
+        <a class="optional" href="#scan">車検証</a>
+        <a class="optional" href="#slip">伝票と請求書</a>
+        <a class="optional" href="#pricing">料金</a>
+        <a href="support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">自動車整備工場のための記録帳</span>
+          <h1>車検も整備も、<br>この<wbr>一冊に。</h1>
+          <p class="lead">「あのお客様の車検、いつまでだったかな」。PitNote（ピットノート）を開けば、車検の近い車から順に並んでいます。顧客、車検証、整備の伝票、請求書まで、町の整備工場の仕事をひとつの台帳にまとめます。</p>
+          <a class="button" href="https://apps.apple.com/jp/app/id6770196163">App Store で見る</a>
+          <p class="hero-note">iPhone・iPad（iOS / iPadOS 18.0 以上）／会員登録は不要です</p>
+        </div>
+        <div class="device"><img src="images/01_home.jpg" alt="ホーム画面。月ごとの車検の台数のグラフの下に、期限切れ1台、30日以内4台、31日以降7台の車が、残り日数の少ない順に並んでいる" width="660" height="1434"></div>
+      </div>
+    </section>
+
+    <section class="section" id="due" aria-labelledby="due-title">
+      <div class="wrap">
+        <h2 class="section-title" id="due-title">次に連絡する車が、<wbr>すぐわかる</h2>
+        <p class="section-lead">車検までの残り日数と、連絡したかどうかが同じ行に並びます。案内の漏れも、二重の電話も減らせます。</p>
+
+        <div class="ledger">
+          <ul class="months" aria-label="月ごとの車検の台数の表示例">
+            <li class="over"><i></i>超過<b>1</b></li>
+            <li><i></i>12月<b>1</b></li>
+            <li><i></i><i></i><i></i>1月<b>3</b></li>
+            <li><i></i><i></i>2月<b>2</b></li>
+            <li><i></i>3月<b>1</b></li>
+            <li><i></i>4月<b>1</b></li>
+            <li><i></i>5月<b>1</b></li>
+          </ul>
+          <table aria-label="車検の近い車の表示例">
+            <thead><tr><th scope="col">残り</th><th scope="col" class="plate">ナンバー</th><th scope="col">車種・顧客</th><th scope="col">案内</th></tr></thead>
+            <tbody>
+              <tr class="late"><th scope="row"><b>9</b>日超過</th><td class="plate">横浜 330 お 24-68</td><td>セダン<small>小林 誠</small></td><td><span class="state">連絡済み</span></td></tr>
+              <tr><th scope="row"><b>3</b>日</th><td class="plate">湘南 580 へ 31-07</td><td>軽ワゴン<small>田村 美咲</small></td><td><span class="state">入庫予約</span></td></tr>
+              <tr><th scope="row"><b>12</b>日</th><td class="plate">横浜 530 お 12-05</td><td>コンパクト<small>高橋 健一</small></td><td><span class="state todo">未連絡</span></td></tr>
+              <tr><th scope="row"><b>24</b>日</th><td class="plate">川崎 300 お 55-18</td><td>ミニバン<small>中川 由美子</small></td><td><span class="state todo">未連絡</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="notice">表示の例です。お客様の名前やナンバーは架空のものです。</p>
+
+        <div class="under">
+          <div><h3>期日の前に通知</h3><p>満了日と次回点検の予定日を、決めた日数の前にお知らせします。週ごとにまとめて受け取ることもできます。</p></div>
+          <div><h3>案内文は書いてある</h3><p>お名前、車、満了日の入った案内文を用意します。確かめて、メッセージやメールで送るだけです。</p></div>
+          <div><h3>開かなくても見える</h3><p>期日の近い車を、ホーム画面のウィジェットに表示できます。Siri に聞くこともできます。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scan" aria-labelledby="scan-title">
+      <div class="wrap">
+        <h2 class="section-title" id="scan-title">車検証は、<wbr>書き写さず<wbr>読み取る</h2>
+        <p class="section-lead">車台番号や型式を、一文字ずつ打ち込む必要はありません。</p>
+
+        <article class="feature">
+          <div>
+            <h3>変わったところだけ、<br>見比べて更新</h3>
+            <p>登録済みの車の車検証を読み取ると、今の内容と並べて表示します。違う項目に色が付くので、確かめてから更新できます。</p>
+            <ul>
+              <li>車台番号が同じ車を、自動で見つける</li>
+              <li>新しい車なら、そのまま登録</li>
+              <li>車検整備の伝票を保存すると、新しい満了日の入力を案内</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_import.jpg" alt="車検証の照合画面。登録済みの内容と読み取った内容が並び、満了日、点検時の距離、前回点検日の3項目に色が付いている。下に「3項目を更新する」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <dl class="ways">
+          <div><dt>ファイルを選ぶ</dt><dd>国土交通省の「車検証閲覧アプリ」から書き出したファイルを読み込みます。満了日も入る、いちばん確実な方法です。</dd></div>
+          <div><dt>QRコードを映す</dt><dd>車検証に並んだQRコードを続けて映すと、ナンバー、車台番号、型式などが入ります。氏名と車名は入りません。電子車検証では満了日も入らないため、手で入れてください。</dd></div>
+          <div><dt>カメラで撮る</dt><dd>撮った写真から文字を読み取ります。撮影済みの写真も選べます。</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="slip" aria-labelledby="slip-title">
+      <div class="wrap">
+        <h2 class="section-title" id="slip-title">伝票を書けば、<wbr>請求書まで<wbr>できている</h2>
+        <p class="section-lead">作業の記録と、お客様に渡す書類を、二度書かなくて済みます。</p>
+
+        <article class="feature">
+          <div>
+            <h3>作業も部品も写真も、<br>一枚に</h3>
+            <p>部品と工賃を入れると、合計を計算します。整備の前後の写真も付けられるので、次の入庫のときに「前回は何をしたか」がすぐわかります。</p>
+            <ul>
+              <li>よく行う作業はテンプレートから写せる</li>
+              <li>小数の数量や値引きの行にも対応</li>
+              <li>走行距離の移り変わりをグラフで表示</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_slip.jpg" alt="整備伝票の画面。ブレーキパッドとエンジンオイルの明細、工賃、合計27,100円の下に、整備の写真が3枚並び、「見積書・請求書を作る」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <span class="tag">Premium</span>
+            <h3>見積書と請求書を、<br>そのまま PDF に</h3>
+            <p>伝票を開いて「見積書・請求書を作る」を押すと、宛名も明細も入った書類ができます。</p>
+            <ul>
+              <li>工場名、登録番号、振込先を記載</li>
+              <li>自賠責保険や重量税は、非課税として分けて計算</li>
+              <li>見積は、作業が済んだら伝票に切り替えられる</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_billing.jpg" alt="見積書・請求書の画面。請求書の見本に、宛名、工場名、明細、税込27,100円の合計が入り、下に「請求書のPDFを書き出す」のボタンがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div>
+            <h3>書きためた伝票が、<br>売上の集計に</h3>
+            <p>月ごとの売上と件数を、伝票から自動でまとめます。車検、一般整備、板金など、区分ごとの内訳も見られます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_sales.jpg" alt="売上の集計画面。2026年の合計と伝票の件数、1件あたりの金額の下に、1月から12月までの売上の棒グラフと月ごとの金額が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ipad-title">
+      <div class="wrap">
+        <h2 class="section-title" id="ipad-title">事務所の iPad では、<wbr>もっと広く</h2>
+        <p class="section-lead">一覧と伝票を並べて見られます。Premium なら、同じ Apple アカウントの iPhone と iPad で記録がそろいます。</p>
+        <div class="tablet"><img src="images/ipad_slip.jpg" alt="iPad の整備記録の画面。左に整備の一覧、右に選んだ伝票の明細と写真が並んでいる" width="1400" height="1866" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ai-title">
+      <div class="wrap">
+        <h2 class="section-title" id="ai-title">書く手間も、<wbr>探す手間も減らす</h2>
+        <p class="section-lead">AI の処理は端末の中で行い、お客様の情報を外部に送りません。</p>
+        <div class="cards">
+          <div class="card"><h3>メモから伝票の下書き</h3><p>「フロントパッド交換 9,800円、工賃8千円」のようなメモから、AI が伝票の下書きを作ります。</p></div>
+          <div class="card"><h3>整備の履歴を短く要約</h3><p>これまでの作業の要点を、AI が短くまとめます。久しぶりの入庫でも、すぐ話に入れます。</p></div>
+          <div class="card"><h3>うろ覚えでも見つかる</h3><p>ナンバー、車種、お客様の名前から検索。ひらがなとカタカナ、ハイフンの有無を気にせず探せます。</p></div>
+        </div>
+        <p class="notice">AI の機能は、Apple Intelligence に対応し、オンにしている端末（iOS / iPadOS 26 以上）で使えます。内容は保存の前にお確かめください。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap reading" style="margin: 0 auto; text-align: center;">
+        <h2 class="section-title" id="privacy-title">お客様の情報は、<wbr>工場の<wbr>端末の中に</h2>
+        <p class="section-lead" style="margin-bottom: 0;">入力した内容は端末の中に保存し、開発者に送られることはありません。Premium の同期を使うときだけ、ご自身の iCloud にも保存します。Face ID や Touch ID でロックをかけ、アプリを切り替えるときに画面を隠すこともできます。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">まずは<wbr>5台から</h2>
+        <p class="section-lead">期日の通知も、車検証の読み取りも、売上の集計も、購入なしで使えます。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>そのまま</h3>
+            <p class="plan-sub">購入なしで使える範囲</p>
+            <ul>
+              <li>顧客 3名、車両 5台まで</li>
+              <li>整備記録は1台につき 20件まで</li>
+              <li>テンプレート 1件</li>
+              <li>写真は1つの記録に 3枚まで</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Premium</h3>
+            <p class="plan-sub">買い切り（1回のお支払い）</p>
+            <ul>
+              <li>顧客・車両・整備記録・テンプレートの件数の制限なし</li>
+              <li>写真は1つの記録に 10枚まで</li>
+              <li>見積書と請求書の作成</li>
+              <li>PDF と CSV の書き出し</li>
+              <li>バックアップと復元、iCloud 同期</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">廃車や手放した車は、台数に数えません。困ったときは<a href="support/">サポート</a>をご覧ください。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>次に車検が来る1台から、<wbr>はじめよう。</h2>
+        <p>車検証を読み取って、満了日を入れるだけです。</p>
+        <a class="button" href="https://apps.apple.com/jp/app/id6770196163">App Store で見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="support/">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2026 Kobako Apps</span>
+    </div>
+  </footer>
+</body>
+</html>
