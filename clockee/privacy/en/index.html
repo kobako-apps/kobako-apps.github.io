@@ -38,7 +38,7 @@
       </nav>
 
     <h1>Clockee Privacy Policy</h1>
-    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 3, 2026<br>Last updated: November 23, 2026 (added Section 6 on Web Punch)</p>
+    <p class="doc-meta">Developer: Toshihiro.nakao<br>Effective date: November 3, 2026<br>Last updated: December 31, 2026 (Web Punch operations not yet received are now kept for 35 days instead of 14)</p>
 
     <p>Toshihiro.nakao ("we", "us") has established this Privacy Policy to explain how the iOS / iPadOS app "Clockee" (the "App") handles your information.</p>
 
@@ -72,7 +72,7 @@
       <li>The App's data is stored on your device.</li>
       <li>The administrator PIN, employee PINs, and the PIN recovery answer are stored in the device's keychain. If iCloud Keychain is turned on, they are synced across devices signed in to the same Apple Account.</li>
       <li>Only if you purchase the "Cloud Sync" in-app purchase and turn it on in Settings, the data is also stored in the private area of your iCloud account and synced across devices signed in to the same Apple Account. This area belongs to you, and we cannot access its contents.</li>
-      <li>If you use Web Punch: the keys that open employees' pages and the secret values used to update them are stored in the device's keychain, and are synced across devices signed in to the same Apple Account if iCloud Keychain is turned on. What employees receive is held in encrypted form on our server for a limited time (Section 6).</li>
+      <li>If you use Web Punch: the keys that open employees' pages, the secret values used to update them, and notices about punches or requests that could not be recorded (employee name, operation, time, and reason) are stored in the device's keychain, and are synced across devices signed in to the same Apple Account if iCloud Keychain is turned on. What employees receive is held in encrypted form on our server for a limited time (Section 6).</li>
       <li>Backups and CSV / PDF exports are created only when you choose to, and are handed to the destination or sharing option you select.</li>
       <li>Deleting the App deletes the data on the device. Information in the keychain, and data saved to iCloud through Cloud Sync, may remain after the App is deleted.</li>
     </ul>
@@ -96,7 +96,7 @@
       <li>Encryption: This content is encrypted with AES-256-GCM inside the App or the employee's browser before it is sent. The key to decrypt it is contained only in the part of the link after "#", which browsers do not send to the server. Therefore neither we nor the server provider can read the content. Anyone who has the link can read it, so give each link only to that employee.</li>
       <li>Where it is held: a server we operate on Cloudflare, Inc. (USA) services (Cloudflare Workers and D1). Servers may be located outside Japan.</li>
       <li>Also held: the link identifier, the time it was updated, a time showing how current the data is, the date the purchase is valid until, the secret value used to update the page (as a hash only), the time each browser operation was received (used as the punch time), and a random value identifying the company device that received an operation.</li>
-      <li>How long it is kept: an employee's page is deleted 35 days after its last update. Operations sent from a browser are deleted from the server as soon as the App receives them, and those not received within 14 days are also deleted. When you stop a link, its content and any operations not yet received are deleted, and only the link identifier is kept for 400 days so the same link cannot be used again. For pages deleted after 35 days, only the identifier and the hash of the update secret are kept for 400 days, so no one else can recreate the same link.</li>
+      <li>How long it is kept: an employee's page is deleted 35 days after its last update. Operations sent from a browser are deleted from the server as soon as the App receives them, and those not received within 35 days are also deleted. When you stop a link, its content and any operations not yet received are deleted, and only the link identifier is kept for 400 days so the same link cannot be used again. For pages deleted after 35 days, only the identifier and the hash of the update secret are kept for 400 days, so no one else can recreate the same link.</li>
       <li>Connection records: IP addresses are used momentarily to limit rapid repeated requests but are not stored. Server logs do not record the content sent, IP addresses, or headers.</li>
       <li>Purchase verification: the Web Punch subscription purchase is also verified on our server using the purchase record signed by Apple. The record is only verified and not stored. To count how many links can be created per day, only a hash of the purchase's transaction number (which cannot be turned back into the original number) is kept, for up to 2 days.</li>
       <li>Employee's browser: the employee's page stores a copy of the operations it sent (the type, the time received, requested dates, and so on) only in that browser (it can be cleared in the browser's settings).</li>
