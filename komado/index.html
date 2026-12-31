@@ -11,20 +11,19 @@
   <meta property="og:image" content="https://kobako-apps.github.io/komado/images/icon.png">
   <meta property="og:url" content="https://kobako-apps.github.io/komado/">
   <link rel="canonical" href="https://kobako-apps.github.io/komado/">
-  <link rel="icon" href="images/icon.png?v=1.0">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0">
+  <link rel="icon" href="images/icon.png?v=1.2">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.2">
   <link rel="stylesheet" href="../assets/site.css">
   <style>
-    /* アプリの色は小窓の明かりの黄色。黄色は文字には薄すぎるので、文字のアクセントは琥珀、塗りは黄色に墨の文字 */
-    :root { --accent: #9A5B00; --accent-soft: #FFF2D2; --accent-ink: #17181B; --bg: #F6F4EF; --surface: #FFFFFF;
-            --lamp: #FFC94F; --lamp-ink: #17181B; --warn: #B3261E; --warn-soft: #FDE7E5; }
+    /* アプリの色（Palette.swift）と同じ青。明るい画面では白い文字、暗い画面では墨の文字をのせる */
+    :root { --accent: #0068C9; --accent-soft: #E3F1FF; --accent-ink: #FFFFFF; --bg: #F2F3F5; --surface: #FFFFFF; --warn: #B42318; --warn-soft: #FCE8E5; }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --accent: #FFC94F; --accent-soft: #3A2E12; --accent-ink: #17181B; --bg: #121214; --surface: #1C1C1F; --warn: #FF8A80; --warn-soft: #3A1C1A; }
+      :root:not([data-theme="light"]) { --accent: #5CB6FF; --accent-soft: #17304A; --accent-ink: #0E1420; --bg: #0E0F11; --surface: #1A1B1E; --warn: #FF8A80; --warn-soft: #3A1C1A; }
     }
-    :root[data-theme="dark"] { --accent: #FFC94F; --accent-soft: #3A2E12; --accent-ink: #17181B; --bg: #121214; --surface: #1C1C1F; --warn: #FF8A80; --warn-soft: #3A1C1A; }
+    :root[data-theme="dark"] { --accent: #5CB6FF; --accent-soft: #17304A; --accent-ink: #0E1420; --bg: #0E0F11; --surface: #1A1B1E; --warn: #FF8A80; --warn-soft: #3A1C1A; }
 
-    .points .num, .button { background: var(--lamp); color: var(--lamp-ink); }
-    .plan.featured { box-shadow: var(--shadow), 0 0 0 2px var(--lamp); }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
     .plans.three { grid-template-columns: repeat(3, 1fr); max-width: var(--content); }
     @media (max-width: 820px) { .plans.three { grid-template-columns: 1fr; } }
 
@@ -32,7 +31,7 @@
     .flow { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
     .flow li { background: var(--surface); border-radius: 20px; padding: 22px 22px 20px; box-shadow: var(--shadow); position: relative; }
     .flow li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 30px; height: 30px;
-                       border-radius: 50%; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+                       border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; margin-bottom: 10px; }
     .flow .who { display: block; font-size: 13px; color: var(--ink-sub); margin-bottom: 2px; }
     .flow h3 { margin: 0 0 6px; font-size: 18px; }
     .flow p { margin: 0; color: var(--ink-sub); font-size: 15px; }
@@ -54,7 +53,7 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./"><img src="images/icon.png?v=1.0" alt="">Komado</a>
+      <a class="brand" href="./"><img src="images/icon.png?v=1.2" alt="">Komado</a>
       <nav class="header-nav" aria-label="サイト内">
         <a class="optional" href="#features">機能</a>
         <a class="optional" href="#privacy-title">お客様の情報</a>
@@ -75,7 +74,7 @@
           <p class="hero-note">iPhone・iPad（iOS 18 以上）／お客様はアプリもアカウントの登録も不要です</p>
         </div>
         <div class="device">
-          <img src="images/01_home.jpg" alt="「今日のお店」の画面。予約2件・売上の見込み ¥18,150・これからの空き5時間の数字、返事が必要なリクエスト2件、明日の予約のリマインド、次のお客様 10:00〜12:45 の青木さくらさまと、頭皮が敏感という注意が並ぶ" width="660" height="1434">
+          <img src="images/01_home.jpg?v=1.2" alt="「今日のお店」の画面。本日の予約・売上の見込み・返事待ち・これからの空きの数字、返事が必要なリクエスト2件とその期限、明日の予約のリマインド、次のお客様の青木さくらさまと「頭皮が敏感」の注意、本日の予約の表が並ぶ" width="660" height="1434">
         </div>
       </div>
     </section>
@@ -138,12 +137,13 @@
             <span class="url">komado.kobakoapps.com/あなたのお店</span>
             <ul>
               <li>承認制か即時確定か、受付の締め切り、キャンセルの期限を決められます</li>
+              <li>何週間先まで予約を受け付けるかを、2・4・6・8週間から選べます</li>
               <li>予約ページに載せるメッセージ・行き方・SNS のリンクも書けます</li>
               <li>「受付中」のスイッチひとつで、受け付けを一時的に止められます</li>
             </ul>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/03_shop.jpg" alt="「お店の設定」の画面。「予約ページは開いています」の表示と受付中のスイッチ、予約ページの QR コードと URL、共有・QR コード・開くのボタン、店舗情報・メニュー・営業時間と休日・予約の受け方の項目が並ぶ" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/03_shop.jpg?v=1.2" alt="「お店の設定」の画面。「予約ページは開いています」の表示と受付中のスイッチ、予約ページの QR コードと URL、共有・QR コード・開くのボタン、店舗情報・予約ページに載せること・メニュー・営業時間と休日・予約の受け方の項目が並ぶ" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
@@ -152,12 +152,13 @@
             <h3>接客の合間に、<br>予約へ返事</h3>
             <p>届いたリクエストは、その日の予定と並べて表示します。ほかの予約と重なっていないかを確かめて、承認するだけ。確定の連絡文は LINE・メッセージ・メールでそのまま送れます。</p>
             <ul>
+              <li>返事を忘れているリクエストは、期限の前に通知でお知らせします</li>
               <li>都合が悪いときは、別の空いている時間を添えてお断りできます</li>
               <li>2回目以降のお客様は、前回の来店日と回数がすぐ分かります</li>
             </ul>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/02_inbox.jpg" alt="リクエストの画面。伊藤遥さまの 11月3日（火）14:00〜16:00 のパーマのリクエストが、その日の予定のタイムラインの上に表示され、「ほかの予約と重なっていません」の確認、ご予約の内容 ¥9,900、連絡文、「お断り」と「承認する」のボタンが並ぶ" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/02_inbox.jpg?v=1.2" alt="リクエストの画面。伊藤遥さまのパーマのリクエストの日時、「ほかの予約と重なっていません」の確認と前後の予定のタイムライン、内容と合計 9,900円、カルテを見る、「お断り」と「承認する」のボタンが並ぶ" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
@@ -171,14 +172,14 @@
             </ul>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/04_week.jpg" alt="週の予約の画面。10月26日〜11月1日の7日が列に並び、予約がお客様の名前つきの時間の帯で、火〜金の 13:00〜14:00 の休憩と月曜の定休日が網かけで表示される。上に「4件・見込み 34,100円」" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/04_week.jpg?v=1.2" alt="週の予約の画面。月曜から日曜の7日が列に並び、予約がお客様の名前つきの時間の帯で、返事待ちは茶色、確定は青で表示される。休憩と定休日は網かけ。上に1週間の件数と売上の見込み" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
         <article class="feature">
           <div>
             <h3>メニューは、<br>オプションまで細かく</h3>
-            <p>メニューごとに、時間と料金を持つオプションを付けられます。お客様は複数のメニューとオプションを組み合わせて予約でき、時間と料金は合計で計算します。</p>
+            <p>時間は5分単位で決められ、メニューごとに時間と料金を持つオプションも付けられます。お客様は複数のメニューとオプションを組み合わせて予約でき、時間と料金は合計で計算します。</p>
             <ul>
               <li>編集しながら、予約ページでの見え方をその場で確かめられます</li>
               <li>料金の改定日を決めておくと、その日から新しい料金で受け付けます</li>
@@ -186,7 +187,7 @@
             </ul>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/05_menu.jpg" alt="メニューの編集画面。予約ページでの見え方としてカラー 7,700円・1時間30分と、オプションの白髪ぼかし（+15分・+1,650円）とトリートメント（+30分・+2,200円）が上に表示され、下にメニュー名・所要時間・料金・説明の入力欄が並ぶ" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/05_menu.jpg?v=1.2" alt="メニューの編集画面。予約ページでの見え方としてカラー 7,700円・1時間30分と、オプションの白髪ぼかし（+15分・+1,650円）とトリートメント（+30分・+2,200円）が上に表示され、下にメニュー名・所要時間・料金・説明の入力欄が並ぶ" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
@@ -201,7 +202,7 @@
             </ul>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/06_karte.jpg" alt="お客様のカルテの画面。青木さくらさまの電話番号と常連の印、いちばん上に「頭皮が敏感。ジアミン系は使わない」の注意、来店12回・平均の間隔34日・これまで ¥145,200、次回のご予約、カルテのメモ、来店の履歴が並ぶ" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/06_karte.jpg?v=1.2" alt="お客様のカルテの画面。青木さくらさまの電話番号と常連の印、いちばん上に「頭皮が敏感。ジアミン系は使わない」の注意、来店12回・平均の間隔34日・これまで ¥145,200、次回のご予約、カルテのメモ、来店の履歴が並ぶ" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
@@ -211,7 +212,7 @@
             <p>予約ページの QR コードを写真に保存して、店頭のポップやショップカードに。URL は Instagram のプロフィールや LINE の公式アカウントにそのまま貼れます。</p>
           </div>
           <div class="feature-media">
-            <div class="device small"><img src="images/09_qr.jpg" alt="予約ページの QR コードの画面。大きな QR コードと予約ページの URL、「QR コードを写真に保存」「QR コードを共有」「URL を共有」「予約ページを開く」の項目が並ぶ" width="660" height="1434" loading="lazy"></div>
+            <div class="device small"><img src="images/09_qr.jpg?v=1.2" alt="予約ページの QR コードの画面。大きな QR コードと予約ページの URL、「QR コードを写真に保存」「QR コードを共有」「URL を共有」「予約ページを開く」の項目が並ぶ" width="660" height="1434" loading="lazy"></div>
           </div>
         </article>
 
@@ -219,6 +220,10 @@
           <div class="card">
             <h3>受け付けの決まりを、お店ごとに</h3>
             <p>1日の受付の上限、受付の締め切り、キャンセルや変更の期限、予約のあとの片付け時間を設定できます。</p>
+          </div>
+          <div class="card">
+            <h3>祝日も、長いお休みも</h3>
+            <p>定休日のほかに、祝日をまとめて休みにできます。夏休みや年末年始は、期間で登録できます。</p>
           </div>
           <div class="card">
             <h3>ウィジェットで、次のお客様</h3>
@@ -288,7 +293,7 @@
 
     <section class="cta">
       <div class="wrap">
-        <img class="app-icon" src="images/icon.png?v=1.0" alt="">
+        <img class="app-icon" src="images/icon.png?v=1.2" alt="">
         <h2>お店の予約ページを、今日から。</h2>
         <p>店舗名とメニューを入れるだけで、予約ページができあがります。</p>
         <a class="button store-button" href="https://apps.apple.com/jp/app/id6819284947">App Store で見る</a>
