@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomoni: Family Planner &amp; Tasks</title>
+  <meta name="description" content="Tomoni keeps your family's plans, to-dos and everyday details in one shared place on iPhone and iPad. Today on one page, a table of who does what, and info cards for what everyone keeps asking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tomoni: Family Planner &amp; Tasks">
+  <meta property="og:description" content="Plans, to-dos, even shoe sizes. Write it down once, and everyone knows.">
+  <meta property="og:image" content="https://kobako-apps.github.io/tomoni/images/en/og.jpg">
+  <meta property="og:url" content="https://kobako-apps.github.io/tomoni/en/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kobako-apps.github.io/tomoni/en/">
+  <link rel="alternate" hreflang="ja" href="https://kobako-apps.github.io/tomoni/">
+  <link rel="alternate" hreflang="en" href="https://kobako-apps.github.io/tomoni/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kobako-apps.github.io/tomoni/en/">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    /* アプリの色（Tokens.swift）と同じ。青は押せるところだけに使う */
+    :root { --accent: #1a63d1; --accent-soft: #eaf2ff; --accent-ink: #ffffff; --bg: #f3f3f6; --surface: #ffffff; --ink: #17181c; --ink-sub: #62656e; --rule: #cfd2db; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #8dbbff; --accent-soft: #1c2f4f; --accent-ink: #0b1526; --bg: #0f1013; --surface: #1b1c21; --ink: #f1f2f5; --ink-sub: #a8abb5; --rule: #44464f; }
+    }
+    :root[data-theme="dark"] { --accent: #8dbbff; --accent-soft: #1c2f4f; --accent-ink: #0b1526; --bg: #0f1013; --surface: #1b1c21; --ink: #f1f2f5; --ink-sub: #a8abb5; --rule: #44464f; }
+
+    .section { scroll-margin-top: 32px; }
+    .hero h1, .section-title, .feature h3, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+    .section-lead, .notice, .hero-note, .cta p, .card p, .feature li, .plan li { text-wrap: balance; }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+
+    /* 公開前は App Store へのリンクを出さない */
+    .soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+            background: var(--accent-soft); color: var(--ink); font-size: 17px; font-weight: 600; }
+
+    /* 日めくりの1枚。アプリの最初の画面と同じ並び */
+    .page { max-width: 600px; margin: 0 auto; padding: 28px 32px 20px; background: var(--surface); border-radius: 30px; box-shadow: var(--shadow); }
+    .page-date { display: flex; align-items: flex-end; gap: 16px; margin: 0; line-height: 1.35; color: var(--ink-sub); }
+    .page-date b { font-size: 88px; line-height: 0.85; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .page-date strong { display: block; color: var(--ink); }
+    .page-count { margin: 24px 0 0; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 18px; color: var(--ink-sub); }
+    .page ul { list-style: none; margin: 0; padding: 0; }
+    .page li { padding: 16px 0 10px; border-bottom: 1px solid var(--rule); }
+    .page li:last-child { border-bottom: 0; }
+    .page li p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-sub); }
+    .page li p b { color: var(--ink); }
+    .page li div { display: flex; flex-wrap: wrap; gap: 0 20px; min-height: 44px; }
+    .page button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .page button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    .page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+    /* 問いと答え。情報カードの見え方 */
+    .asks { max-width: 820px; margin: 0 auto 24px; border-top: 2px solid var(--ink); }
+    .asks div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .asks dt { color: var(--ink-sub); }
+    .asks dd { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.5; }
+
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: 1fr; }
+      .page { padding: 24px 22px 14px; }
+      .page-date b { font-size: 72px; }
+      .asks div { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../images/icon.png" alt="">Tomoni</a>
+      <nav class="header-nav" aria-label="Site">
+        <a class="optional" href="#today">Today</a>
+        <a class="optional" href="#cards">Info cards</a>
+        <a class="optional" href="#visibility">Who sees it</a>
+        <a class="optional" href="#pricing">Pricing</a>
+        <a href="https://forms.gle/DXx5nFfPdLACiEY6A">Support</a>
+        <a href="../" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">A shared planner for families</span>
+          <h1>Explain it once.<br>Everyone knows.</h1>
+          <p class="lead">Who's picking up tomorrow? What's his shoe size again? Tomoni puts the things your family keeps asking each other in one shared place.</p>
+          <span class="soon">Coming soon to the App Store</span>
+          <p class="hero-note">For iPhone and iPad (iOS / iPadOS 26&nbsp;or&nbsp;later). No separate account to create.</p>
+        </div>
+        <div class="device"><img src="../images/en/01_home.jpg" alt="The first screen: a tear-off calendar page for Thursday the 21st, with six things to decide, a morning note, a parents' meeting at 10:30 and a 5:30 pick-up nobody has taken yet, written as sentences" width="660" height="1434"></div>
+      </div>
+    </section>
+
+    <section class="section" id="today" aria-labelledby="today-title">
+      <div class="wrap">
+        <h2 class="section-title" id="today-title">Today, on one page</h2>
+        <p class="section-lead">Each day is a page, like a tear-off calendar. Settle what's open right there. Go ahead, press the blue words.</p>
+        <div class="page" data-left="&lt;b&gt;# things&lt;/b&gt; to decide." data-one="&lt;b&gt;1 thing&lt;/b&gt; to decide." data-none="Everything for today is settled." data-undo="Undo">
+          <p class="page-date"><b>21</b><span>January<strong>Thursday</strong></span></p>
+          <p class="page-count" aria-live="polite"><b>3 things</b> to decide.</p>
+          <ul>
+            <li>
+              <p>At 5:30 PM, <b>pick up Ren</b>. <span class="state">Nobody is going yet.</span></p>
+              <div><button type="button" data-say="&lt;b&gt;You&lt;/b&gt; will go.">I'll go</button><button type="button" data-say="&lt;b&gt;Yuka&lt;/b&gt; will go.">Ask Yuka</button></div>
+            </li>
+            <li>
+              <p>By tonight, <b>wash the gym clothes</b>. <span class="state">Nobody has it yet.</span></p>
+              <div><button type="button" data-say="&lt;b&gt;You&lt;/b&gt; will do it.">I'll do it</button><button type="button" data-say="&lt;b&gt;Yuka&lt;/b&gt; will do it.">Ask Yuka</button></div>
+            </li>
+            <li>
+              <p><b>Return the library books</b>. <span class="state">It was due yesterday.</span></p>
+              <div><button type="button" data-say="Done.">It's done</button><button type="button" data-say="Moved to tomorrow.">By tomorrow</button></div>
+            </li>
+          </ul>
+        </div>
+        <p class="notice">A sample page. The names and plans are made up.</p>
+        <article class="feature">
+          <div>
+            <h3>See who does what</h3>
+            <p>Everyone has a column. Anything nobody has taken yet waits under "Nobody", and you drag it to the right person.</p>
+            <ul>
+              <li>Notice when one person has too much</li>
+              <li>Go through a pile of to-dos one at a time</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/02_table.jpg" alt="The Who does what table, with columns for Nobody, You, Yuka and Ren and a tag for each event and to-do, day by day" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>Pinch to see the days around</h3>
+            <p>Pinch the page and the days nearby line up beside it. Tap one to open its page. There is a month calendar too.</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/07_several.jpg" alt="Several days at once: pages from January 13 to 29 in three columns, each with its events and to-dos" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cards" aria-labelledby="cards-title">
+      <div class="wrap">
+        <h2 class="section-title" id="cards-title">No more &ldquo;What was it again?&rdquo;</h2>
+        <p class="section-lead">Put what everyone keeps asking on an info card. Whoever looks finds the same answer.</p>
+        <dl class="asks">
+          <div><dt>What is Ren's shoe size?</dt><dd>17.5 cm</dd></div>
+          <div><dt>When does nursery pick-up end?</dt><dd>By 6 PM</dd></div>
+          <div><dt>When is swimming?</dt><dd>Fridays at 5 PM</dd></div>
+          <div><dt>What does Ren like to eat?</dt><dd>Curry, strawberries</dd></div>
+        </dl>
+        <article class="feature">
+          <div>
+            <h3>People, pets and the house</h3>
+            <p>School contacts, clothing sizes, the family doctor, the cat's food, garbage days. Keep one card for each person, pet or place.</p>
+            <ul>
+              <li>Call straight from the card</li>
+              <li>Choose which lines to show and hand it over as a PDF</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/03_card.jpg" alt="Ren's info card, with the nursery class and phone number, pick-up time, clothing and shoe sizes, lessons and favorite food" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>Just ask</h3>
+            <p>Type "What is Ren's shoe size?" and Tomoni looks through what your family wrote down. On supported devices, on-device AI can answer in a short sentence.</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/04_search.jpg" alt="The question "What is Ren's shoe size?" with the line from the info card, 17.5 cm, as the result" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="write" aria-labelledby="write-title">
+      <div class="wrap">
+        <h2 class="section-title" id="write-title">Write it the way you'd say it</h2>
+        <p class="section-lead">No need to fill in the date, the time and the person one by one.</p>
+        <article class="feature">
+          <div>
+            <h3>&ldquo;By tomorrow 3pm&rdquo; sets the deadline</h3>
+            <p>Tomoni reads the date and time from your sentence. You choose whether it becomes an event, a to-do or a note.</p>
+            <ul>
+              <li>Find events and to-dos in school handouts and PDFs</li>
+              <li>Check everything before it is added</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/05_write.jpg" alt="The sentence "Hand in the trip form by tomorrow 3pm" with three choices: an event, a record, and a to-do due tomorrow at 3:00 PM" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>Big jobs, a little each</h3>
+            <p>Split a family trip or a big cleaning into small to-dos. See who has what and how far along you are, and talk it over in the comments.</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/06_project.jpg" alt="The family trip: two of six to-dos done, each with a person and a due date, and comments below" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="visibility" aria-labelledby="visibility-title">
+      <div class="wrap">
+        <h2 class="section-title" id="visibility-title">You choose who sees it</h2>
+        <p class="section-lead">Even in a family, not everything is for everyone.</p>
+        <article class="feature">
+          <div>
+            <h3>For each event and each note</h3>
+            <p>Everyone, selected members, or only you. Keep the talk about a parent's care between brothers and sisters.</p>
+            <ul>
+              <li>Separate circles for separate groups</li>
+              <li>Your own home stays apart from your parents' home</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="../images/en/10_visibility.jpg" alt="The visibility screen for "Talk about care costs": Selected members is chosen, Kenji is checked and Miho is hidden" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <div class="cards">
+          <div class="card"><h3>The developer can't see it</h3><p>What you write stays on your devices and in the iCloud of whoever made the circle. There is no server of ours.</p></div>
+          <div class="card"><h3>No ads, no tracking</h3><p>Tomoni shows no ads and keeps no record of how you use it.</p></div>
+          <div class="card"><h3>Your own calendar stays yours</h3><p>Events from your iPhone calendar are only shown alongside. They are not sent to the family unless you choose to copy one.</p></div>
+          <div class="card"><h3>AI on your device</h3><p>Reading and answering happen on your device. You can choose to use Apple's servers instead, and that is off until you turn it on.</p></div>
+        </div>
+        <p class="notice">AI answers can be wrong, and Tomoni does not give medical advice. See the <a href="../privacy/en/">privacy policy</a> for details.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">The family you invite uses everything for free</h2>
+        <p class="section-lead">Only the person who makes the circles ever needs Pro.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="plan-sub">What you get when you download it</p>
+            <ul>
+              <li>Make one circle</li>
+              <li>Join any number of circles, with every feature</li>
+              <li>Events, to-dos, the table and info cards</li>
+              <li>The Basic info and Daily life templates</li>
+              <li>Choose lines and make a PDF</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Tomoni Pro</h3>
+            <p class="plan-sub">1-year and 1-month plans</p>
+            <ul>
+              <li>As many circles as you need</li>
+              <li>Medical, child, pet, care and home templates</li>
+              <li>A weekly summary of your family's notes</li>
+              <li>PDFs without the "Made with Tomoni" line</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">Pro is an auto-renewing subscription. The price is shown before you buy. The weekly summary needs a supported device.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="../images/icon.png" alt="">
+        <h2>Look after your family, together.</h2>
+        <p>To share, everyone needs Tomoni and must be signed in to iCloud.</p>
+        <span class="soon">Coming soon to the App Store</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="https://forms.gle/DXx5nFfPdLACiEY6A">Support</a>
+        <a href="../privacy/en/">Privacy policy</a>
+        <a href="../" hreflang="ja" lang="ja">日本語</a>
+        <a href="../../">More apps</a>
+      </nav>
+      <span>© 2027 Kobako Apps</span>
+    </div>
+  </footer>
+  <script>
+    // 見本の「決めること」。押すと決まり、残りの件数が減る
+    (() => {
+      const page = document.querySelector('.page');
+      const count = page.querySelector('.page-count');
+      const first = count.innerHTML;
+      const rows = [...page.querySelectorAll('li')].map(li => ({ state: li.querySelector('.state'), box: li.querySelector('div'), open: li.querySelector('.state').innerHTML, buttons: [...li.querySelectorAll('button')] }));
+      const show = () => {
+        const left = rows.filter(r => !r.done).length;
+        count.innerHTML = left === rows.length ? first : left ? (left === 1 ? page.dataset.one : page.dataset.left.replace('#', left)) : page.dataset.none;
+      };
+      rows.forEach(row => {
+        row.buttons.forEach(button => button.addEventListener('click', () => {
+          row.done = true;
+          row.state.innerHTML = button.dataset.say;
+          const undo = document.createElement('button');
+          undo.type = 'button';
+          undo.textContent = page.dataset.undo;
+          undo.addEventListener('click', () => { row.done = false; row.state.innerHTML = row.open; row.box.replaceChildren(...row.buttons); show(); row.buttons[0].focus(); });
+          row.box.replaceChildren(undo);
+          show();
+          undo.focus();
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>

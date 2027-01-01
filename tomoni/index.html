@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomoni - 家族の予定とやることを共有</title>
+  <meta name="description" content="Tomoni（ともに）は、家族の予定、やること、大事な情報をひとつの場所にまとめる iPhone・iPad アプリです。今日のことは日めくりの1枚に。だれがやるかは分担表に。何度も聞かれることは情報カードに。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tomoni - 家族の予定とやることを共有">
+  <meta property="og:description" content="予定も、やることも、靴のサイズも。一度書けば、家族みんなに伝わります。">
+  <meta property="og:image" content="https://kobako-apps.github.io/tomoni/images/og.jpg">
+  <meta property="og:url" content="https://kobako-apps.github.io/tomoni/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kobako-apps.github.io/tomoni/">
+  <link rel="alternate" hreflang="ja" href="https://kobako-apps.github.io/tomoni/">
+  <link rel="alternate" hreflang="en" href="https://kobako-apps.github.io/tomoni/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kobako-apps.github.io/tomoni/en/">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* アプリの色（Tokens.swift）と同じ。青は押せるところだけに使う */
+    :root { --accent: #1a63d1; --accent-soft: #eaf2ff; --accent-ink: #ffffff; --bg: #f3f3f6; --surface: #ffffff; --ink: #17181c; --ink-sub: #62656e; --rule: #cfd2db; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #8dbbff; --accent-soft: #1c2f4f; --accent-ink: #0b1526; --bg: #0f1013; --surface: #1b1c21; --ink: #f1f2f5; --ink-sub: #a8abb5; --rule: #44464f; }
+    }
+    :root[data-theme="dark"] { --accent: #8dbbff; --accent-soft: #1c2f4f; --accent-ink: #0b1526; --bg: #0f1013; --surface: #1b1c21; --ink: #f1f2f5; --ink-sub: #a8abb5; --rule: #44464f; }
+
+    .section { scroll-margin-top: 32px; }
+    .hero h1, .section-title, .feature h3, .cta h2 { word-break: keep-all; overflow-wrap: anywhere; }
+    .section-lead, .notice, .hero-note, .cta p, .card p, .feature li, .plan li { text-wrap: balance; }
+    .notice { max-width: var(--reading); margin: 24px auto 0; font-size: 14px; color: var(--ink-sub); text-align: center; }
+
+    /* 公開前は App Store へのリンクを出さない */
+    .soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+            background: var(--accent-soft); color: var(--ink); font-size: 17px; font-weight: 600; }
+
+    /* 日めくりの1枚。アプリの最初の画面と同じ並び */
+    .page { max-width: 600px; margin: 0 auto; padding: 28px 32px 20px; background: var(--surface); border-radius: 30px; box-shadow: var(--shadow); }
+    .page-date { display: flex; align-items: flex-end; gap: 16px; margin: 0; line-height: 1.35; color: var(--ink-sub); }
+    .page-date b { font-size: 88px; line-height: 0.85; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .page-date strong { display: block; color: var(--ink); }
+    .page-count { margin: 24px 0 0; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 18px; color: var(--ink-sub); }
+    .page ul { list-style: none; margin: 0; padding: 0; }
+    .page li { padding: 16px 0 10px; border-bottom: 1px solid var(--rule); }
+    .page li:last-child { border-bottom: 0; }
+    .page li p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-sub); }
+    .page li p b { color: var(--ink); }
+    .page li div { display: flex; flex-wrap: wrap; gap: 0 20px; min-height: 44px; }
+    .page button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .page button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    .page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+    /* 問いと答え。情報カードの見え方 */
+    .asks { max-width: 820px; margin: 0 auto 24px; border-top: 2px solid var(--ink); }
+    .asks div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .asks dt { color: var(--ink-sub); }
+    .asks dd { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.5; }
+
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: 1fr; }
+      .page { padding: 24px 22px 14px; }
+      .page-date b { font-size: 72px; }
+      .asks div { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Tomoni</a>
+      <nav class="header-nav" aria-label="サイト内">
+        <a class="optional" href="#today">今日の1枚</a>
+        <a class="optional" href="#cards">情報カード</a>
+        <a class="optional" href="#visibility">見せる相手</a>
+        <a class="optional" href="#pricing">料金</a>
+        <a href="https://forms.gle/DXx5nFfPdLACiEY6A">サポート</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">家族の予定とやることを共有</span>
+          <h1>同じ説明を、<br>二度しなくて<wbr>いい。</h1>
+          <p class="lead">「明日のお迎え、だれが行く？」「靴のサイズ、いくつだっけ？」。Tomoni（ともに）は、家族のあいだで何度もくり返す確認を、ひとつの場所にまとめるアプリです。一度書けば、みんなに伝わります。</p>
+          <span class="soon">App Store で近日公開</span>
+          <p class="hero-note"><span style="display: inline-block;">iPhone・iPad（iOS / iPadOS 26 以降）</span>／<span style="display: inline-block;">専用の会員登録は不要です</span></p>
+        </div>
+        <div class="device"><img src="images/01_home.jpg" alt="最初の画面。21日木曜日の日めくりに、決めることが6件あること、朝の記録、10時半の保護者会、まだ行く人が決まっていない17時半のお迎えが、文で並んでいる" width="660" height="1434"></div>
+      </div>
+    </section>
+
+    <section class="section" id="today" aria-labelledby="today-title">
+      <div class="wrap">
+        <h2 class="section-title" id="today-title">今日のことが、<wbr>1枚でわかる</h2>
+        <p class="section-lead">日めくりのように、1日が1枚の紙です。決まっていないことは、その場で決められます。下の青い文字を押してみてください。</p>
+        <div class="page" data-left="決めることが、&lt;b&gt;#件&lt;/b&gt;あります。" data-one="決めることが、&lt;b&gt;1件&lt;/b&gt;あります。" data-none="今日のことは、ぜんぶ決まりました。" data-undo="取り消す">
+          <p class="page-date"><b>21</b><span>1月<strong>木曜日</strong></span></p>
+          <p class="page-count" aria-live="polite">決めることが、<b>3件</b>あります。</p>
+          <ul>
+            <li>
+              <p>17:30から、<b>蓮のお迎え</b>。 <span class="state">行く人は、まだ決まっていません。</span></p>
+              <div><button type="button" data-say="&lt;b&gt;わたし&lt;/b&gt;が行きます。">わたしが行く</button><button type="button" data-say="&lt;b&gt;由佳&lt;/b&gt;が行きます。">由佳に頼む</button></div>
+            </li>
+            <li>
+              <p>今夜までに、<b>体操服を洗う</b>。 <span class="state">やる人は、まだ決まっていません。</span></p>
+              <div><button type="button" data-say="&lt;b&gt;わたし&lt;/b&gt;がやります。">わたしがやる</button><button type="button" data-say="&lt;b&gt;由佳&lt;/b&gt;がやります。">由佳に頼む</button></div>
+            </li>
+            <li>
+              <p><b>図書館の本を返す</b>。 <span class="state">昨日までのはずでした。</span></p>
+              <div><button type="button" data-say="終わりました。">終わった</button><button type="button" data-say="明日までにのばしました。">明日までにのばす</button></div>
+            </li>
+          </ul>
+        </div>
+        <p class="notice">表示の例です。名前や予定は架空のものです。</p>
+        <article class="feature">
+          <div>
+            <h3>だれがやるかは、<br>分担表で</h3>
+            <p>人ごとの列に、予定とやることが並びます。まだ決まっていないことは「未定」の列に。その人の列へ運ぶだけで、担当が決まります。</p>
+            <ul>
+              <li>ひとりに偏っていないか、ひと目でわかる</li>
+              <li>たまった用事は「ひとつずつ決める」で順番に</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/02_table.jpg" alt="分担表の画面。未定、わたし、由佳、蓮の列に、日ごとの予定とやることの札が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>指でつまめば、<br>前後の日も</h3>
+            <p>1日の紙を、指でつまむと小さくなり、近くの日が並びます。見たい日を押せば、その日の紙へ。ひと月のカレンダーでも見られます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/07_several.jpg" alt="何日分かの一覧。1月13日から29日までの紙が3列に並び、それぞれに予定とやることが書かれている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cards" aria-labelledby="cards-title">
+      <div class="wrap">
+        <h2 class="section-title" id="cards-title">「あれ、<wbr>どうだっけ？」が、<wbr>なくなる</h2>
+        <p class="section-lead">何度も聞かれることは、情報カードに。家族のだれが見ても、同じ答えが見つかります。</p>
+        <dl class="asks">
+          <div><dt>蓮の靴のサイズは？</dt><dd>17.5 cm</dd></div>
+          <div><dt>園のお迎えは何時まで？</dt><dd>18時まで</dd></div>
+          <div><dt>スイミングは何曜日？</dt><dd>金曜 17時から</dd></div>
+          <div><dt>蓮の好きな食べ物は？</dt><dd>カレー、いちご</dd></div>
+        </dl>
+        <article class="feature">
+          <div>
+            <h3>人も、ペットも、<br>家のことも</h3>
+            <p>園や学校の連絡先、服のサイズ、かかりつけの病院、ペットのごはん、ゴミの日。人や物ごとに、1枚のカードにまとめます。</p>
+            <ul>
+              <li>カードから、そのまま電話をかけられる</li>
+              <li>見せる項目を選んで、PDF にして渡せる</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/03_card.jpg" alt="蓮の情報カード。園のクラスと電話番号、お迎えの時刻、服と靴のサイズ、習い事、好きな食べ物が並んでいる" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>探すときは、<br>質問を書くだけ</h3>
+            <p>「蓮の靴のサイズは？」と書けば、家族が残した記録から見つかります。対応する端末では、端末の中の AI が短い文で答え、もとの記録も示します。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/04_search.jpg" alt="「蓮の靴のサイズは？」という質問に、「蓮の靴のサイズは17.5cmです。」という答えと、もとの記録が表示されている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="write" aria-labelledby="write-title">
+      <div class="wrap">
+        <h2 class="section-title" id="write-title">書くだけで、<wbr>予定ややることに</h2>
+        <p class="section-lead">日付や担当の欄を、ひとつずつ埋めなくてかまいません。</p>
+        <article class="feature">
+          <div>
+            <h3>「明日の15時までに」で、<br>締め切りが入る</h3>
+            <p>文から日付と時刻を読み取り、予定、やること、記録のどれにするかを選べます。</p>
+            <ul>
+              <li>学校の配布物や PDF から、予定ややることに</li>
+              <li>追加する前に、内容を確かめられる</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/05_write.jpg" alt="「明日の15時までに遠足の申込書を出す」という文から、予定、記録、やることの3つの候補が出ている。やることの候補には「明日15:00まで」と入っている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div>
+            <h3>大きな用事は、<br>みんなで少しずつ</h3>
+            <p>旅行の準備や大掃除は、小さなやることに分けて「進めていること」に。担当と進み具合を共有して、コメントで相談できます。</p>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/06_project.jpg" alt="「家族旅行の準備」の画面。6件のうち2件が完了し、宿の予約、持ち物、切符などのやることに担当と期限が付いている。下にコメントがある" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="visibility" aria-labelledby="visibility-title">
+      <div class="wrap">
+        <h2 class="section-title" id="visibility-title">見せる相手は、<wbr>自分で選べる</h2>
+        <p class="section-lead">家族でも、全員に見せたいことばかりではありません。</p>
+        <article class="feature">
+          <div>
+            <h3>予定ごと、記録ごとに</h3>
+            <p>家族全員、選んだメンバー、自分のみ。親の介護の相談は、きょうだいとだけ。そんな分け方ができます。</p>
+            <ul>
+              <li>集まりは「サークル」で分けられる</li>
+              <li>我が家のことと、実家のことが混ざらない</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <div class="device small"><img src="images/10_visibility.jpg" alt="公開範囲の画面。「介護費用の相談」を見せる相手に「選んだメンバー」を選び、健二にチェックが付き、美穂は非表示になっている" width="660" height="1434" loading="lazy"></div>
+          </div>
+        </article>
+        <div class="cards">
+          <div class="card"><h3>開発者には見えません</h3><p>書いた内容は、お使いの端末と、サークルを作った人の iCloud に保存します。開発者のサーバーはありません。</p></div>
+          <div class="card"><h3>広告も追跡もありません</h3><p>広告を出しません。使い方を調べるための記録も取りません。</p></div>
+          <div class="card"><h3>自分のカレンダーは、自分だけに</h3><p>iPhone のカレンダーの予定は、重ねて見るだけ。自分で選ばないかぎり、家族には送られません。</p></div>
+          <div class="card"><h3>AI は端末の中で</h3><p>読み取りや答えは、端末の中で処理します。Apple のサーバーを使う設定もありますが、自分でオンにするまで動きません。</p></div>
+        </div>
+        <p class="notice">AI の答えには、誤りが含まれることがあります。医療に関する判断や助言は行いません。くわしくは<a href="privacy/">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title">招待された家族は、<wbr>無料で全機能</h2>
+        <p class="section-lead">Pro が必要になるのは、サークルを作る人だけです。</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>無料</h3>
+            <p class="plan-sub">ダウンロードしてすぐ使える範囲</p>
+            <ul>
+              <li>サークルを1つ作れる</li>
+              <li>招待されたサークルへの参加は無制限</li>
+              <li>予定、やること、分担表、情報カード</li>
+              <li>「基本情報」と「暮らし」のテンプレート</li>
+              <li>項目を選んで PDF に</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <h3>Tomoni Pro</h3>
+            <p class="plan-sub">1年と1か月のプラン</p>
+            <ul>
+              <li>サークルをいくつでも</li>
+              <li>医療、子ども、ペット、介護、家のテンプレート</li>
+              <li>記録から作る「今週のまとめ」</li>
+              <li>PDF の「Tomoniで作成」の表示を消せる</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">Pro は自動更新のサブスクリプションです。料金は、購入の前に画面に表示されます。「今週のまとめ」は、対応する端末で使えます。</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="app-icon" src="images/icon.png" alt="">
+        <h2>家族のことを、<wbr>みんなの手で。</h2>
+        <p>共有するには、全員が Tomoni を入れ、iCloud にサインインしている必要があります。</p>
+        <span class="soon">App Store で近日公開</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="https://forms.gle/DXx5nFfPdLACiEY6A">サポート</a>
+        <a href="privacy/">プライバシーポリシー</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
+        <a href="../">ほかのアプリ</a>
+      </nav>
+      <span>© 2027 Kobako Apps</span>
+    </div>
+  </footer>
+  <script>
+    // 見本の「決めること」。押すと決まり、残りの件数が減る
+    (() => {
+      const page = document.querySelector('.page');
+      const count = page.querySelector('.page-count');
+      const first = count.innerHTML;
+      const rows = [...page.querySelectorAll('li')].map(li => ({ state: li.querySelector('.state'), box: li.querySelector('div'), open: li.querySelector('.state').innerHTML, buttons: [...li.querySelectorAll('button')] }));
+      const show = () => {
+        const left = rows.filter(r => !r.done).length;
+        count.innerHTML = left === rows.length ? first : left ? (left === 1 ? page.dataset.one : page.dataset.left.replace('#', left)) : page.dataset.none;
+      };
+      rows.forEach(row => {
+        row.buttons.forEach(button => button.addEventListener('click', () => {
+          row.done = true;
+          row.state.innerHTML = button.dataset.say;
+          const undo = document.createElement('button');
+          undo.type = 'button';
+          undo.textContent = page.dataset.undo;
+          undo.addEventListener('click', () => { row.done = false; row.state.innerHTML = row.open; row.box.replaceChildren(...row.buttons); show(); row.buttons[0].focus(); });
+          row.box.replaceChildren(undo);
+          show();
+          undo.focus();
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>
